@@ -27,7 +27,7 @@ def call_llm(prompt: str, json_mode: bool = False,
 
 
 def _call_ollama(prompt, json_mode, temperature, num_predict) -> str:
-    model = os.environ.get("OLLAMA_MODEL", "llama3.1")
+    model = os.environ.get("OLLAMA_MODEL", "llama3.2")
     options = {}
     if temperature is not None:
         options["temperature"] = temperature
