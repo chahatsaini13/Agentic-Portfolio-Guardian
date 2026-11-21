@@ -8,3 +8,4 @@ checkpoints/
 data/nse_historical/
 results/latest_state.json
 results/verdict_history/
+results/guardian.db

@@ -1,0 +1,9 @@
+{
+  "attempted": 132,
+  "skipped": {
+    "short_history": 17,
+    "split_artifact": 15
+  },
+  "selected": 100,
+  "seed": 42
+}
