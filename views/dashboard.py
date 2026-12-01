@@ -151,6 +151,8 @@ def page_dashboard():
         metrics_html = '<div style="display:flex; gap:1.5rem; margin-top:0.4rem; flex-wrap:wrap;">'
         for label, val in metrics:
             display = f"{val:.2%}" if isinstance(val, float) and abs(val) < 5 else (f"{val}" if val is not None else "N/A")
+            if label == "Sharpe" and isinstance(val, float):
+                display = f"{val:.2f}"
             metrics_html += (
                 f'<div><div style="font-size:0.68rem; color:{C["text_muted"]};">{label}</div>'
                 f'<div style="font-size:1.05rem; font-weight:600; color:{C["gold_light"]};">{display}</div></div>'
