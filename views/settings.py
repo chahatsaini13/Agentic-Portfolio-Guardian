@@ -2,7 +2,7 @@ import os
 import tempfile
 
 import streamlit as st
-
+from views.backtest_panel import render_backtest_panel
 from views.common import (
     DEFAULT_PORTFOLIO_PATH, THESES_PATH,
     load_theses_file, save_theses_file, load_portfolio, run_analysis,
