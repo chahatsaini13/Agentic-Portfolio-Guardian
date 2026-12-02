@@ -32,6 +32,13 @@ OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")  # change to whatever 
 NEWSAPI_KEY = os.environ.get("NEWSAPI_KEY")  # set this in your .env file, see .env.example
 
 
+def _to_pct(value):
+    """yfinance gives fractions (0.112). Convert to percent (11.2); keep None as None."""
+    if value is None:
+        return None
+    return round(value * 100, 1)
+
+
 def fetch_fundamentals(ticker: str) -> dict:
     """Pull current price + a handful of fundamentals from yfinance."""
     stock = yf.Ticker(ticker)
@@ -50,8 +57,8 @@ def fetch_fundamentals(ticker: str) -> dict:
         "market_cap": info.get("marketCap"),
         "52_week_high": info.get("fiftyTwoWeekHigh"),
         "52_week_low": info.get("fiftyTwoWeekLow"),
-        "revenue_growth": info.get("revenueGrowth"),
-        "profit_margins": info.get("profitMargins"),
+        "revenue_growth_pct": _to_pct(info.get("revenueGrowth")),
+        "profit_margins_pct": _to_pct(info.get("profitMargins")),
         "sector": info.get("sector"),
         "long_name": info.get("longName") or info.get("shortName"),
     }
@@ -149,7 +156,7 @@ before or after, in exactly this shape:
 
 
 def call_ollama(prompt: str) -> str:
-    return call_llm(prompt, num_predict=500)
+    return call_llm(prompt, temperature=0, num_predict=500)
 
 
 def parse_model_output(raw: str) -> dict:
