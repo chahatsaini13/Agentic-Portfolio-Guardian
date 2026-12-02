@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "results/week9_backtest_scaled_log.json"
-VALID = ("HOLDS", "WEAKENING", "BROKEN")
+VALID = ("HOLDS", "WEAKENING", "BROKEN", "INSUFFICIENT_DATA")
 
 
 def load(path):
@@ -27,7 +27,7 @@ def recovered(row):
     v = row.get("llm_verdict")
     if v in VALID:
         return v
-    m = re.search(r'"thesis_status"\s*:\s*"(HOLDS|WEAKENING|BROKEN)"',
+    m = re.search(r'"thesis_status"\s*:\s*"(HOLDS|WEAKENING|BROKEN|INSUFFICIENT_DATA)"',
                   row.get("llm_reasoning") or "")
     return m.group(1) if m else None
 
