@@ -171,11 +171,12 @@ def build_graph(filepath: str, fetch_prices: bool = True, fetch_market: bool = T
     return graph.compile()
 
 
-def run(filepath: str, limit: int = None, fetch_prices: bool = True, fetch_market: bool = True) -> PortfolioGuardianState:
+def run(filepath: str, limit: int = None, fetch_prices: bool = True, fetch_market: bool = True,
+        theses_path: str = THESES_PATH) -> PortfolioGuardianState:
     holdings = load_portfolio(filepath)
     if limit:
         holdings = holdings[:limit]
-    theses = load_theses()
+    theses = load_theses(theses_path)
 
     initial_state: PortfolioGuardianState = {
         "holdings": holdings,

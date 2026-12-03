@@ -14,10 +14,33 @@ import streamlit as st
 from src.agents.portfolio_health_agent import load_portfolio
 from src import orchestrator
 from src.scheduler import start_scheduler_once
-from src.cache_store import load_latest_state
+from src.cache_store import (
+    load_latest_state, save_latest_state, append_verdict_history,
+    LATEST_STATE_PATH, VERDICT_HISTORY_DIR,
+)
+from src import user_store
 
 THESES_PATH = "data/theses.json"
 DEFAULT_PORTFOLIO_PATH = "data/sample_portfolio.csv"
+
+
+def is_user_mode() -> bool:
+    """True when a real account is logged in (not the demo session)."""
+    user = st.session_state.get("user")
+    return bool(user) and user != user_store.DEMO_USER
+
+
+def active_paths() -> dict:
+    """Where the current session reads and writes. A logged-in user gets
+    their own folder; the demo session keeps the original shared files."""
+    if is_user_mode():
+        return user_store.user_paths(st.session_state["user"])
+    return {
+        "portfolio": DEFAULT_PORTFOLIO_PATH,
+        "theses": THESES_PATH,
+        "state": LATEST_STATE_PATH,
+        "history_dir": VERDICT_HISTORY_DIR,
+    }
 
 C = {
     "gold": "#C9A567",
@@ -51,14 +74,17 @@ def severity_kind(sev):
     return {"HIGH": "broken", "MEDIUM": "weakening", "LOW": "holds"}.get(sev, "neutral")
 
 
-def load_theses_file(path: str = THESES_PATH) -> dict:
+def load_theses_file(path: str = None) -> dict:
+    path = path or active_paths()["theses"]
     if not os.path.exists(path):
         return {}
     with open(path) as f:
         return json.load(f)
 
 
-def save_theses_file(theses: dict, path: str = THESES_PATH):
+def save_theses_file(theses: dict, path: str = None):
+    path = path or active_paths()["theses"]
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
         json.dump(theses, f, indent=2)
 
@@ -102,7 +128,7 @@ def init_state_from_cache():
     """Called on every rerun from app.py. Re-syncs the dashboard whenever the
     scheduler has written a newer cache file than this session last saw.
     A manual run in this session stays on screen until a newer scheduled run lands."""
-    cached = load_latest_state()
+    cached = load_latest_state(active_paths()["state"])
     if cached is None:
         return
     if st.session_state.get("cache_ts_seen") == cached["last_updated"]:
@@ -124,14 +150,26 @@ def run_analysis():
     theses_now = st.session_state.get("theses_edit") or {}
     if theses_now:
         save_theses_file(theses_now)
-    portfolio_path = st.session_state.get("portfolio_path", DEFAULT_PORTFOLIO_PATH)
+    paths = active_paths()
+    if is_user_mode():
+        # a logged-in user always runs on their own stored portfolio
+        portfolio_path = paths["portfolio"]
+    else:
+        portfolio_path = st.session_state.get("portfolio_path", DEFAULT_PORTFOLIO_PATH)
     fetch_prices = st.session_state.get("fetch_prices", True)
     fetch_market = st.session_state.get("fetch_market", True)
 
     placeholder = st.empty()
     placeholder.markdown(custom_spinner_html(), unsafe_allow_html=True)
-    final_state = orchestrator.run(portfolio_path, limit=None, fetch_prices=fetch_prices, fetch_market=fetch_market)
+    final_state = orchestrator.run(
+        portfolio_path, limit=None, fetch_prices=fetch_prices, fetch_market=fetch_market,
+        theses_path=paths["theses"],
+    )
     placeholder.empty()
+
+    if is_user_mode():
+        save_latest_state(final_state, paths["state"])
+        append_verdict_history(final_state, paths["history_dir"])
 
     st.session_state["final_state"] = final_state
     st.session_state["last_run_ts"] = datetime.now().strftime("%b %d, %Y · %H:%M")
