@@ -27,6 +27,10 @@ from views.markets import page_markets
 from views.early_warning import page_early_warning
 from views.reports import page_reports
 from views.history import page_history
+from views.account import page_account
+from views.auth import render_auth, logout
+from views.onboarding import page_onboarding
+from views.common import is_user_mode, start_background_scheduler_once, init_state_from_cache
 
 st.set_page_config(page_title="Portfolio Intelligence", page_icon="🍷", layout="wide")
 
@@ -38,10 +42,6 @@ st.session_state.setdefault("last_run_ts", None)
 if "page" in st.query_params:
     st.session_state["page"] = st.query_params["page"]
     st.query_params.clear()
-    
-from views.common import start_background_scheduler_once, init_state_from_cache
-start_background_scheduler_once()
-init_state_from_cache()
 
 def inject_css(no_scroll: bool):
     scroll_lock = """
@@ -220,17 +220,33 @@ def render_sidebar():
             f'color:{C["text_muted"]};">Last analysis · {last_run}</div>',
             unsafe_allow_html=True,
         )
+    who = f"Signed in as {st.session_state['user']}" if is_user_mode() else "Demo mode (sample data)"
+    st.sidebar.markdown(
+        f'<div style="margin-top:1.4rem;padding:0 0.6rem 0.3rem;font-size:0.72rem;'
+        f'color:{C["text_muted"]};">{who}</div>',
+        unsafe_allow_html=True,
+    )
+    if st.sidebar.button("Log out" if is_user_mode() else "Log in / Sign up",
+                         key="nav_logout", use_container_width=True):
+        logout()
+
+
+def _display_name() -> str:
+    if is_user_mode():
+        return st.session_state["user"].replace("_", " ").title()
+    return "Demo user"
 
 
 def render_header():
     from views.common import run_analysis
+    name = _display_name()
     col1, col2 = st.columns([3, 2])
     with col1:
         st.markdown(f'''
         <div class="app-header">
           <div>
             <div class="kicker">Portfolio Intelligence</div>
-            <h1>Chahat Saini</h1>
+            <h1>{name}</h1>
           </div>
         </div>''', unsafe_allow_html=True)
     with col2:
@@ -244,7 +260,7 @@ def render_header():
         with b3:
             st.markdown('<div class="icon-dot">🔔</div>', unsafe_allow_html=True)
         with b4:
-            st.markdown('<div class="avatar">CS</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="avatar">{name[:2].upper()}</div>', unsafe_allow_html=True)
 
 def render_disclaimer():
     st.markdown(
@@ -257,6 +273,22 @@ def render_disclaimer():
 
 # ================= Main =================
 
+if not st.session_state.get("user"):
+    inject_css(no_scroll=False)
+    render_auth()
+    st.stop()
+
+if is_user_mode() and not st.session_state.get("onboarding_done"):
+    inject_css(no_scroll=False)
+    page_onboarding(st.session_state["user"])
+    st.stop()
+
+if not is_user_mode():
+    # the shared background job only feeds the demo session; real accounts
+    # run on their own portfolio when they click Run Full Analysis
+    start_background_scheduler_once()
+init_state_from_cache()
+
 page = st.session_state["page"]
 inject_css(no_scroll=(page == "Dashboard"))
 render_sidebar()
@@ -268,7 +300,10 @@ if page == "Dashboard":
 elif page == "Thesis":
     page_thesis()
 elif page == "Settings":
-    page_settings()
+    if is_user_mode():
+        page_account(st.session_state["user"])
+    else:
+        page_settings()
 elif page == "Portfolio":
     page_portfolio()
 elif page == "Risk":
