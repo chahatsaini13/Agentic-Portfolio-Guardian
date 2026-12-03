@@ -125,6 +125,9 @@ not treated as resolved.
 - News coverage from NewsAPI is sparse for some tickers, and the thesis and
   market-intelligence agents query separately, so they can return different
   articles for the same stock (observed in a full run)
+- Login is demo-grade: passwords are stored as salted hashes, but there is no
+  email verification, password reset or rate limiting, and the app is meant to
+  run locally, not to be exposed to the internet
 
 ## Decision log
 Every meaningful design decision is recorded in `docs/decisions/` as an
@@ -137,42 +140,58 @@ separately in `docs/validation/`.
 
 ## Project structure
 ```
-src/agents/            individual agent implementations
+app.py                  Streamlit entry point: login gate, first-time setup gate, page routing
+views/                  one module per dashboard page, plus auth.py (login / sign-up),
+                        onboarding.py (portfolio CSV + theses) and account.py (user Settings)
+src/agents/             individual agent implementations
 src/orchestrator.py     LangGraph orchestrator wiring all 4 agents together
-app.py                  Streamlit dashboard - reads orchestrator output
-docs/decisions/         ADRs — one file per decision
-data/theses.json        per-ticker investment theses (one line each)
+src/llm_client.py       single entry point for every LLM call (Ollama by default)
+src/cache_store.py      latest-state cache and per-ticker verdict history
+src/user_store.py       accounts, per-user folders, portfolio CSV validation
+src/db.py               SQLite storage for runs and history (not wired into the app yet)
+scripts/                model training, evaluation and backtest scripts
+data/                   datasets, sample portfolio and sample theses
+results/                backtest outputs (evidence for the report)
+users/                  one folder per account (git-ignored, created at runtime)
+docs/decisions/         ADRs - one file per decision
 requirements.txt
 .env.example            copy to .env and fill in your API keys
 ```
 
+
 ## Setup
 
 1. Install the Python dependencies:
-pip install -r requirements.txt
+   ```
+   pip install -r requirements.txt
+   ```
 
 2. Install Ollama and pull the model:
-ollama pull llama3.2
-ollama list
-The model name in your `.env` (`OLLAMA_MODEL`) must match exactly what
-`ollama list` shows (e.g. `llama3.2:latest`). If it doesn't match, Ollama
-returns a 404.
+   ```
+   ollama pull llama3.2
+   ollama list
+   ```
+   The model name in your `.env` (`OLLAMA_MODEL`) must match exactly what
+   `ollama list` shows (e.g. `llama3.2:latest`). If it doesn't match, Ollama
+   returns a 404.
 
 3. Create your `.env` from the template and fill in your keys:
-cp .env.example .env # macOS / Linux
-copy .env.example .env # Windows
-- `NEWSAPI_KEY`: your NewsAPI key
-- `OLLAMA_MODEL`: set to `llama3.2` (the model this project was run with)
-- `LLM_PROVIDER`: optional, defaults to `ollama`. `LLM_PROVIDER=api` is
-  not implemented yet and raises `NotImplementedError`.
+   ```
+   cp .env.example .env        # macOS / Linux
+   copy .env.example .env      # Windows
+   ```
+   - `NEWSAPI_KEY`: your NewsAPI key
+   - `OLLAMA_MODEL`: set to `llama3.2` (the model this project was run with)
+   - `LLM_PROVIDER`: optional, defaults to `ollama`. `LLM_PROVIDER=api` is
+     not implemented yet and raises `NotImplementedError`.
 
-Never commit `.env`.
+   Never commit `.env`.
 
 4. Hugging Face access: the relevance model
-(`navneet11/contrastive-relevance-v1`) is hosted in a private repo. You
-need a Hugging Face account that has been granted access to it, and you
-must be logged in on your machine (`huggingface-cli login`, or
-`hf auth login` on newer versions of `huggingface_hub`).
+   (`navneet11/contrastive-relevance-v1`) is hosted in a private repo. You
+   need a Hugging Face account that has been granted access to it, and you
+   must be logged in on your machine (`huggingface-cli login`, or
+   `hf auth login` on newer versions of `huggingface_hub`).
 
 ## Running the full app
 Make sure Ollama is running (`ollama serve`, or the desktop app) before
@@ -205,3 +224,25 @@ debugging:
 python -m src.orchestrator --file data/sample_portfolio.csv
 python -m src.orchestrator --file data/sample_portfolio.csv --no-prices --no-market
 ```
+
+
+## Accounts, first-time setup and demo mode
+
+When the app opens you see a login screen with three options: **Log in**,
+**Create account**, or **Continue as demo user (sample portfolio)**.
+
+- **First-time users** are taken through two steps. Step 1: upload a
+  portfolio CSV with the columns `ticker, sector, weight` (weights are
+  percentages that add up to 100, at most 12 holdings; a template can be
+  downloaded on the page), or use the sample portfolio. Step 2: write one
+  sentence per holding about why you bought it (optional, can be edited later
+  under **Settings**).
+- **Every account has its own data** in `users/<username>/`
+  (`portfolio.csv`, `theses.json`, `latest_state.json`, `verdict_history/`).
+  The `users/` folder is git-ignored; never commit it.
+- **Run Full Analysis** on an account runs on that account's portfolio and
+  theses, and saves its latest result and its verdict history. The
+  **History** page shows that account's past verdicts per ticker.
+- **Demo mode** uses `data/sample_portfolio.csv`, `data/theses.json` and the
+  shared `results/` cache, with the background scheduler, exactly as before.
+- Sessions are per browser tab: refreshing the page logs you out.
