@@ -1,18 +1,17 @@
 from collections import Counter
 
 import streamlit as st
-from streamlit_autorefresh import st_autorefresh
 
 from views.common import C, SENTIMENT_COLOR, badge, svg_donut, DEFAULT_PORTFOLIO_PATH, donut_legend_html, generate_gold_shades
 from src.agents.portfolio_health_agent import load_portfolio
 from src.price_feed import fetch_live_prices
 
+@st.fragment(run_every="7s")
 def render_price_strip(refresh_seconds: int = 7):
     """Live-ish price ticker - polls yfinance only (no Ollama/NewsAPI),
     refreshed every `refresh_seconds` via st_autorefresh. Independent of
     final_state/the scheduled pipeline - shows even before any analysis
     has ever run, since it only needs the portfolio's ticker list."""
-    st_autorefresh(interval=refresh_seconds * 1000, key="price_autorefresh")
 
     portfolio_path = st.session_state.get("portfolio_path", DEFAULT_PORTFOLIO_PATH)
     try:
@@ -44,7 +43,7 @@ def render_price_strip(refresh_seconds: int = 7):
         )
 
     st.markdown(
-        f'<div class="glass" style="padding:0.6rem 1.2rem; margin:-2.4rem 0 0.9rem 0; '
+        f'<div class="glass" style="padding:0.6rem 1.2rem; margin:0 0 0.9rem 0; '
         f'display:flex; gap:1.6rem; overflow-x:auto;">{cards}</div>',
         unsafe_allow_html=True,
     )
