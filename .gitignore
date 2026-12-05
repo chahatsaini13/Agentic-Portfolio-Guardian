@@ -9,3 +9,6 @@ data/nse_historical/
 results/latest_state.json
 results/verdict_history/
 results/guardian.db
+
+.streamlit/secrets.toml
+tcs_redflags.txt
