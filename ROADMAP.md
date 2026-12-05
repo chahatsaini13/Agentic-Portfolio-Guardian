@@ -190,19 +190,30 @@ Additional polish already completed ahead of this week's original scope:
 
 ---
 
-## Remaining Work (as of 21 Nov 2026)
+## Remaining Work (as of 5 Dec 2026)
 
 Split: Navneet takes backtest / data / database; Chahat takes UI / docs / demo.
 
 | Item | Owner | Status |
 |---|---|---|
 | "Not investment advice" notice on every page | Chahat | ✅ Done |
-| History page UI (`views/history.py`) | Chahat | 🔄 Built against a placeholder `load_history`; real data waits on `src/db.py` |
-| Run history storage (`src/db.py`: `save_run`, `load_history`) | Navneet | 🔄 In progress |
+| History page UI (`views/history.py`) | Chahat | ✅ Done: shows saved verdicts per ticker for the logged-in account (manual smoke test passed) |
+| Run history storage (`src/db.py`: `save_run`, `load_history`) | Navneet | Merged, but not wired into the app (nothing calls it yet) |
 | New 50-case backtest (new numbers to be added once available) | Navneet | ⏳ Pending |
 | Demo script + screenshots for the presentation | Chahat | ⏳ Pending |
-| Login | Chahat | 📝 Planned (only after the items above) |
+| Login, sign-up, demo user, first-time setup, per-account folders | Chahat | ✅ Done (manual smoke test passed on Windows; demo-grade security, see Known limitations) |
+| Faster Run Full Analysis (parallel holdings) | Chahat | ✅ Parallel mode merged (PR 16). Further speed-up with Navneet; 5 min target not met yet |
 | Code cleanup / docstrings, demo video, v1.0 tag | Both | ⏳ Pending |
+
+---
+
+## Known limitations and measured timings (as of 5 Dec 2026)
+
+- Refreshing the browser page logs the user out (session state is per browser tab). Fix planned.
+- Startup: about 2-3 minutes from streamlit run app.py to the login page on the development laptop (cause not identified yet).
+- Measured: 2 holdings, one profile run per setting, one machine: 209.8 s with 1 worker, 153.0 s with 4 workers (scripts/profile_run.py).
+- Measured: one end-to-end run from the command to results on screen, existing account, startup included: 12 min 15 s. The analysis part alone was not timed.
+- Not yet verified: Run Full Analysis with Ollama stopped; whether parallel and sequential runs give the same verdicts.
 
 ---
 

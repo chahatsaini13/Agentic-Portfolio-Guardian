@@ -128,6 +128,9 @@ not treated as resolved.
 - Login is demo-grade: passwords are stored as salted hashes, but there is no
   email verification, password reset or rate limiting, and the app is meant to
   run locally, not to be exposed to the internet
+- Refreshing the browser page logs the user out (session state is per browser tab)
+- Startup takes about 2-3 minutes before the login page appears on the development laptop (cause not identified yet)
+- Speed, measured on one machine: 2 holdings took 209.8 s with 1 worker and 153.0 s with 4 workers (one profile run each); one end-to-end run from the command to results took 12 min 15 s including startup
 
 ## Decision log
 Every meaningful design decision is recorded in `docs/decisions/` as an
