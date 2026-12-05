@@ -4,6 +4,8 @@ Orchestrator Agent - Portfolio Guardian
 
 import argparse
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 from typing import TypedDict, Optional
 
 import requests
@@ -15,6 +17,39 @@ from src.agents.market_intelligence_agent import run_for_holding as run_market_i
 from src.agents.early_warning_agent import run_for_holding as run_early_warning
 
 THESES_PATH = "data/theses.json"
+
+# How many holdings are processed at the same time inside each agent node.
+# Most of the per-holding time is waiting (NewsAPI, yfinance, the LLM), so
+# overlapping holdings is faster. Set GUARDIAN_MAX_WORKERS=1 for the old,
+# strictly sequential behaviour.
+MAX_WORKERS = max(1, int(os.environ.get("GUARDIAN_MAX_WORKERS", "4")))
+
+
+def _warm_up(loader):
+    """Load a lazily-created model once, before the worker threads start, so
+    that every thread does not try to load the same model at the same time.
+    Any failure is ignored here: the same error is then reported per holding
+    exactly as before."""
+    try:
+        loader()
+    except Exception:
+        pass
+
+
+def _gather(jobs, fn):
+    """Run fn(ticker, *args) for every (ticker, *args) in jobs, up to
+    MAX_WORKERS at a time. Returns {ticker: (result, exception)}. Results are
+    applied to the shared state by the caller, in the main thread, in holding
+    order, so the state is never modified from two threads."""
+    out = {}
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {job[0]: pool.submit(fn, *job) for job in jobs}
+        for ticker, fut in futures.items():
+            try:
+                out[ticker] = (fut.result(), None)
+            except Exception as e:  # noqa: BLE001 - classified by the caller
+                out[ticker] = (None, e)
+    return out
 
 
 class PortfolioGuardianState(TypedDict):
@@ -52,73 +87,95 @@ def make_portfolio_health_node(filepath: str, fetch_prices: bool = True, fetch_m
     return node
 
 
+def _thesis_job(ticker, thesis):
+    print(f"  [running] {ticker} ...")
+    return run_thesis_agent(ticker, thesis)
+
+
 def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     print("[orchestrator] thesis_node: running investment thesis agent per holding ...")
+    from src.agents.relevance_scorer import score_relevance
+    _warm_up(lambda: score_relevance("warm up", "warm up"))
+
+    jobs = []
+    for h in state["holdings"]:
+        thesis = state["theses"].get(h["ticker"])
+        if thesis:
+            jobs.append((h["ticker"], thesis))
+    done = _gather(jobs, _thesis_job)
+
     for h in state["holdings"]:
         ticker = h["ticker"]
-        thesis = state["theses"].get(ticker)
-
-        if not thesis:
+        if ticker not in done:
             print(f"  [skip] {ticker}: no thesis found in theses.json")
             state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": "no thesis on file"})
             continue
 
-        print(f"  [running] {ticker} ...")
-        try:
-            result = run_thesis_agent(ticker, thesis)
-        except requests.exceptions.ConnectionError as e:
-            print(f"  [error] {ticker}: could not reach Ollama - {e}")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ConnectionError: {e}"})
-            continue
-        except ValueError as e:
-            print(f"  [error] {ticker}: {e}")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ValueError: {e}"})
-            continue
-
-        state["per_holding_results"].setdefault(ticker, {})["thesis_agent"] = result
+        result, exc = done[ticker]
+        if exc is None:
+            state["per_holding_results"].setdefault(ticker, {})["thesis_agent"] = result
+        elif isinstance(exc, requests.exceptions.ConnectionError):
+            print(f"  [error] {ticker}: could not reach Ollama - {exc}")
+            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+        elif isinstance(exc, ValueError):
+            print(f"  [error] {ticker}: {exc}")
+            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ValueError: {exc}"})
+        else:
+            raise exc  # unexpected errors still stop the node, as before
 
     print("[orchestrator] thesis_node: done.")
     return state
 
+
+def _market_job(ticker):
+    print(f"  [running] {ticker} ...")
+    return run_market_intelligence(ticker)
+
+
 def market_intelligence_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     print("[orchestrator] market_intelligence_node: running market intelligence agent per holding ...")
+    from src.agents.sentiment_tagger import tag_sentiment
+    _warm_up(lambda: tag_sentiment("warm up"))
+
+    done = _gather([(h["ticker"],) for h in state["holdings"]], _market_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
-        print(f"  [running] {ticker} ...")
-        try:
-            result = run_market_intelligence(ticker)
-        except requests.exceptions.ConnectionError as e:
-            print(f"  [error] {ticker}: could not reach a required service - {e}")
-            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"ConnectionError: {e}"})
-            continue
-        except Exception as e:
-            print(f"  [error] {ticker}: {e}")
-            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"{type(e).__name__}: {e}"})
-            continue
-
-        state["per_holding_results"].setdefault(ticker, {})["market_intelligence"] = result
+        result, exc = done[ticker]
+        if exc is None:
+            state["per_holding_results"].setdefault(ticker, {})["market_intelligence"] = result
+        elif isinstance(exc, requests.exceptions.ConnectionError):
+            print(f"  [error] {ticker}: could not reach a required service - {exc}")
+            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+        else:
+            print(f"  [error] {ticker}: {exc}")
+            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] market_intelligence_node: done.")
     return state
 
 
+def _early_warning_job(ticker):
+    print(f"  [running] {ticker} ...")
+    return run_early_warning(ticker)
+
+
 def early_warning_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     print("[orchestrator] early_warning_node: running early warning agent per holding ...")
+    from src.agents.redflag_detector import redflag_score
+    _warm_up(lambda: redflag_score("warm up"))
+
+    done = _gather([(h["ticker"],) for h in state["holdings"]], _early_warning_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
-        print(f"  [running] {ticker} ...")
-        try:
-            alerts = run_early_warning(ticker)
-        except requests.exceptions.ConnectionError as e:
-            print(f"  [error] {ticker}: could not reach a required service - {e}")
-            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"ConnectionError: {e}"})
-            continue
-        except Exception as e:
-            print(f"  [error] {ticker}: {e}")
-            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"{type(e).__name__}: {e}"})
-            continue
-
-        state["per_holding_results"].setdefault(ticker, {})["early_warning"] = alerts
+        alerts, exc = done[ticker]
+        if exc is None:
+            state["per_holding_results"].setdefault(ticker, {})["early_warning"] = alerts
+        elif isinstance(exc, requests.exceptions.ConnectionError):
+            print(f"  [error] {ticker}: could not reach a required service - {exc}")
+            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+        else:
+            print(f"  [error] {ticker}: {exc}")
+            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] early_warning_node: done.")
     return state

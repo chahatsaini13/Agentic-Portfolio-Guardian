@@ -184,6 +184,9 @@ requirements.txt
    - `OLLAMA_MODEL`: set to `llama3.2` (the model this project was run with)
    - `LLM_PROVIDER`: optional, defaults to `ollama`. `LLM_PROVIDER=api` is
      not implemented yet and raises `NotImplementedError`.
+   - `GUARDIAN_MAX_WORKERS`: optional, how many holdings each agent step
+     processes at the same time (default 4). Use 1 for a strictly
+     sequential run. `python scripts/profile_run.py` shows where the time goes.
 
    Never commit `.env`.
 
