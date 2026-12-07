@@ -236,6 +236,12 @@ def page_dashboard():
                 f'<div class="progress-track"><div class="progress-fill" style="width:{pct}%; background:{color};"></div></div>'
                 f'</div>'
             )
+        n_unavail = sentiment_counts.get("unavailable", 0)
+        if n_unavail:
+            bars_html += (
+                f'<div style="font-size:0.75rem; color:{C["gold"]};">'
+                f'Sentiment unavailable for {n_unavail} holding(s)</div>'
+            )
         st.markdown(
             f'<div class="glass" style="padding:1.1rem 1.3rem;">'
             f'<div class="section-kicker">Market Pulse</div>{bars_html}</div>',
