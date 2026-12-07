@@ -53,3 +53,8 @@ def test_tokens_are_unique_and_independent():
     assert a != b
     session_tokens.delete_token(a)
     assert session_tokens.validate_token(b, now=1001) == "bob"
+
+def test_non_string_token_is_rejected_without_crashing():
+    assert session_tokens.validate_token(b"bytes") is None
+    assert session_tokens.validate_token(12345) is None
+    assert session_tokens.delete_token(object()) is False

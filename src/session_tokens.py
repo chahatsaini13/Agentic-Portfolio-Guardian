@@ -54,7 +54,7 @@ def create_token(username: str, ttl_seconds: int = DEFAULT_TTL_SECONDS, now: flo
 
 
 def validate_token(token: str, now: float | None = None) -> str | None:
-    if not token:
+    if not token or not isinstance(token, str):
         return None
     now = time.time() if now is None else now
     with _lock:
@@ -70,7 +70,7 @@ def validate_token(token: str, now: float | None = None) -> str | None:
 
 
 def delete_token(token: str) -> bool:
-    if not token:
+    if not token or not isinstance(token, str):
         return False
     with _lock:
         data = _load()
