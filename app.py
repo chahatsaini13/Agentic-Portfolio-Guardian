@@ -28,7 +28,7 @@ from views.early_warning import page_early_warning
 from views.reports import page_reports
 from views.history import page_history
 from views.account import page_account
-from views.auth import render_auth, logout
+from views.auth import render_auth, logout, render_cookie_command, restore_session_from_cookie
 from views.onboarding import page_onboarding
 from views.common import is_user_mode, start_background_scheduler_once, init_state_from_cache
 
@@ -272,6 +272,9 @@ def render_disclaimer():
 
 
 # ================= Main =================
+
+render_cookie_command()
+restore_session_from_cookie()
 
 if not st.session_state.get("user"):
     inject_css(no_scroll=False)

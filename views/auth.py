@@ -5,8 +5,9 @@ logged-in username in st.session_state["user"]; the marker DEMO_USER means
 "no account, shared sample data"."""
 
 import streamlit as st
+import streamlit.components.v1 as components
 
-from src import user_store
+from src import session_tokens, user_store
 from views.common import C, DEFAULT_PORTFOLIO_PATH
 
 # everything that belongs to one person's session and must not leak to the next
@@ -14,6 +15,42 @@ _SESSION_KEYS = (
     "final_state", "last_run_ts", "cache_ts_seen", "portfolio_path",
     "theses_edit", "onboarding_done", "fetch_prices", "fetch_market",
 )
+
+
+COOKIE_NAME = "pg_session"
+COOKIE_MAX_AGE = session_tokens.DEFAULT_TTL_SECONDS
+
+
+def render_cookie_command() -> None:
+    """Runs the cookie write/delete queued by start_session()/logout().
+    Both end in st.rerun(), so the command waits in session_state and runs
+    on the next run. The cookie is written by JS, so it cannot be HttpOnly."""
+    cmd = st.session_state.pop("_cookie_cmd", None)
+    if not cmd:
+        return
+    action, token = cmd
+    if action == "set":
+        value = f"{COOKIE_NAME}={token}; path=/; max-age={COOKIE_MAX_AGE}; SameSite=Lax"
+    else:
+        value = f"{COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax"
+    components.html('<script>window.parent.document.cookie = "' + value + '";</script>', height=0)
+
+
+def restore_session_from_cookie() -> None:
+    """After a browser refresh session_state is empty but the browser still
+    sends the cookie. A valid, unexpired token logs the same user back in."""
+    if st.session_state.get("user"):
+        return
+    token = st.context.cookies.get(COOKIE_NAME)
+    username = session_tokens.validate_token(token) if token else None
+    if not username:
+        return
+    _reset_session()
+    st.session_state["user"] = username
+    st.session_state["page"] = "Dashboard"
+    st.session_state["session_token"] = token
+    st.session_state["portfolio_path"] = user_store.user_paths(username)["portfolio"]
+    st.session_state["onboarding_done"] = user_store.has_portfolio(username)
 
 
 def hide_sidebar_css() -> None:
@@ -45,12 +82,20 @@ def start_session(username: str) -> None:
         st.session_state["portfolio_path"] = user_store.user_paths(username)["portfolio"]
         # existing accounts with a portfolio go straight to the dashboard
         st.session_state["onboarding_done"] = user_store.has_portfolio(username)
+        token = session_tokens.create_token(username)
+        st.session_state["session_token"] = token
+        st.session_state["_cookie_cmd"] = ("set", token)
     st.rerun()
 
 
 def logout() -> None:
+    token = st.session_state.get("session_token") or st.context.cookies.get(COOKIE_NAME)
+    if token:
+        session_tokens.delete_token(token)
     _reset_session()
     st.session_state.pop("user", None)
+    st.session_state.pop("session_token", None)
+    st.session_state["_cookie_cmd"] = ("clear", None)
     st.session_state["page"] = "Dashboard"
     st.rerun()
 
