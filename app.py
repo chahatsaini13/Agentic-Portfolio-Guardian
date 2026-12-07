@@ -12,6 +12,8 @@ Shared design tokens/helpers live in views/common.py.
 Usage:
     streamlit run app.py
 """
+import os
+os.environ.setdefault("USE_TF", "0")   # transformers otherwise imports TensorFlow (~25-120 s)
 
 import streamlit as st
 

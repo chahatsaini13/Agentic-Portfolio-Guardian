@@ -60,8 +60,6 @@ import json
 import os
 from collections import defaultdict
 
-from sentence_transformers import SentenceTransformer, util
-
 _MODEL_NAME = os.environ.get("REDFLAG_MODEL_PATH", "sentence-transformers/all-MiniLM-L6-v2")
 
 _TRIPLETS_PATH = os.path.join(
@@ -91,6 +89,7 @@ _centroids = None
 def _get_model() -> SentenceTransformer:
     global _model
     if _model is None:
+        from sentence_transformers import SentenceTransformer
         _model = SentenceTransformer(_MODEL_NAME)
     return _model
 
@@ -144,6 +143,7 @@ def redflag_score(text: str) -> float:
     if not text or not text.strip():
         return 0.0
 
+    from sentence_transformers import util
     model = _get_model()
     centroids = _get_centroids()
 
