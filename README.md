@@ -129,7 +129,8 @@ not treated as resolved.
   email verification, password reset or rate limiting, and the app is meant to
   run locally, not to be exposed to the internet
 - Refreshing the browser page logs the user out (session state is per browser tab)
-- Startup takes about 2-3 minutes before the login page appears on the development laptop (cause not identified yet)
+- Startup takes about 2-3 minutes before the login page appears on the development laptop (Windows laptop; the MacBook below took 9 s, cause of the difference not identified)
+- On a MacBook (Python 3.11, llama3.2 on GPU, 8 holdings, 6 Dec 2026, stopwatch): startup 9 s (2 launches); Run Full Analysis about 3 min with the startup scheduled run disabled and 2 min 22 s with default settings (1 run each; run order not randomized, cache state not controlled).
 - Speed, measured on one machine: 2 holdings took 209.8 s with 1 worker and 153.0 s with 4 workers (one profile run each); one end-to-end run from the command to results took 12 min 15 s including startup
 
 ## Decision log

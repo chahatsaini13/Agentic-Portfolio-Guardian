@@ -147,6 +147,7 @@ Scope grew beyond the original 3-view plan into 9 pages: Dashboard,
 Portfolio, Risk, Thesis, Markets, Early Warning, Rebalancing, Reports,
 Settings — a single combined Dashboard overview plus separate detail
 pages per agent/topic, rather than one flat 3-section view.
+A History page was added later, so the dashboard now has 10 pages.
 **Pipeline:**
 ```
 Load Orchestrator's combined JSON output (final_state["final_output"])
@@ -210,10 +211,12 @@ Split: Navneet takes backtest / data / database; Chahat takes UI / docs / demo.
 ## Known limitations and measured timings (as of 5 Dec 2026)
 
 - Refreshing the browser page logs the user out (session state is per browser tab). Fix planned.
-- Startup: about 2-3 minutes from streamlit run app.py to the login page on the development laptop (cause not identified yet).
+- Startup: about 2-3 minutes from streamlit run app.py to the login page on the development laptop (Windows laptop; the MacBook below took 9 s, cause of the difference not identified).
+- On a MacBook (Python 3.11, llama3.2 on GPU, 8 holdings, 6 Dec 2026, stopwatch): startup 9 s (2 launches); Run Full Analysis about 3 min with the startup scheduled run disabled and 2 min 22 s with default settings (1 run each; run order not randomized, cache state not controlled).
 - Measured: 2 holdings, one profile run per setting, one machine: 209.8 s with 1 worker, 153.0 s with 4 workers (scripts/profile_run.py).
 - Measured: one end-to-end run from the command to results on screen, existing account, startup included: 12 min 15 s. The analysis part alone was not timed.
-- Not yet verified: Run Full Analysis with Ollama stopped; whether parallel and sequential runs give the same verdicts.
+- Verified 6 Dec 2026: Run Full Analysis with Ollama stopped (docs/validation/ollama_down_test_2026-12-06.md).
+- Not yet verified: whether parallel and sequential runs give the same verdicts.
 
 ---
 
