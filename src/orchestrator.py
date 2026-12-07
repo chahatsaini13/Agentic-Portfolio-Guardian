@@ -121,7 +121,8 @@ def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
             print(f"  [error] {ticker}: {exc}")
             state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ValueError: {exc}"})
         else:
-            raise exc  # unexpected errors still stop the node, as before
+            print(f"  [error] {ticker}: {type(exc).__name__}: {exc}")
+            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] thesis_node: done.")
     return state
