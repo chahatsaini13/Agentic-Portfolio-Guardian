@@ -98,7 +98,7 @@ before or after, in exactly this shape:
 
 
 def call_ollama(prompt: str) -> str:
-    return call_llm(prompt)
+    return call_llm(prompt, json_mode=True, temperature=0, num_predict=400)
 
 
 def parse_severity_output(raw: str) -> dict:
