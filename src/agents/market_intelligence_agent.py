@@ -110,9 +110,18 @@ def tag_news_sentiment(news: list) -> list:
     """Attach a sentiment tag to each article, same annotate-in-place
     style as news_filter.py's relevance scores."""
     tagged = []
+    unavailable = False
     for article in news:
         text = f"{article.get('title') or ''}. {article.get('description') or ''}".strip()
-        tagged.append({**article, "sentiment": tag_sentiment(text)})
+        if unavailable:
+            tagged.append({**article, "sentiment": "unavailable"})
+            continue
+        try:
+            tagged.append({**article, "sentiment": tag_sentiment(text)})
+        except Exception as e:  # model load / Hugging Face auth failure
+            print(f"  [warn] sentiment unavailable: {type(e).__name__}: {e}")
+            unavailable = True
+            tagged.append({**article, "sentiment": "unavailable"})
     return tagged
 
 
@@ -124,7 +133,10 @@ def aggregate_sentiment(tagged_news: list) -> str:
 
     counts = {"positive": 0, "negative": 0, "neutral": 0}
     for article in tagged_news:
-        counts[article["sentiment"]] += 1
+        if article["sentiment"] in counts:
+            counts[article["sentiment"]] += 1
+    if sum(counts.values()) == 0:
+        return "unavailable"
 
     top_count = max(counts.values())
     leaders = [label for label, c in counts.items() if c == top_count]

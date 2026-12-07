@@ -7,7 +7,7 @@ def _sentiment_kind(sentiment: str) -> str:
     """Maps a sentiment string onto the same badge color classes
     (holds/weakening/broken/neutral) status_kind()/severity_kind() use,
     so sentiment badges look consistent with the rest of the app."""
-    return {"positive": "holds", "negative": "broken", "neutral": "neutral"}.get(sentiment, "neutral")
+    return {"positive": "holds", "negative": "broken", "neutral": "neutral", "unavailable": "weakening"}.get(sentiment, "neutral")
 
 
 def _news_item_html(item: dict) -> str:
