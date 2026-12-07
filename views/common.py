@@ -12,8 +12,6 @@ from datetime import datetime
 import streamlit as st
 
 from src.agents.portfolio_health_agent import load_portfolio
-from src import orchestrator
-from src.scheduler import start_scheduler_once
 from src.cache_store import (
     load_latest_state, save_latest_state, append_verdict_history,
     LATEST_STATE_PATH, VERDICT_HISTORY_DIR,
@@ -120,6 +118,7 @@ def start_background_scheduler_once():
     guard against duplicate schedulers across multiple sessions in the same
     process - this just avoids re-checking on every rerun."""
     if not st.session_state.get("scheduler_started"):
+        from src.scheduler import start_scheduler_once
         start_scheduler_once()
         st.session_state["scheduler_started"] = True
 
@@ -159,6 +158,7 @@ def run_analysis():
     fetch_prices = st.session_state.get("fetch_prices", True)
     fetch_market = st.session_state.get("fetch_market", True)
 
+    from src import orchestrator
     placeholder = st.empty()
     placeholder.markdown(custom_spinner_html(), unsafe_allow_html=True)
     final_state = orchestrator.run(

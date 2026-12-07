@@ -44,8 +44,6 @@ import json
 import os
 from collections import defaultdict
 
-from sentence_transformers import SentenceTransformer, util
-
 _MODEL_NAME = os.environ.get("SENTIMENT_MODEL_PATH", "navneet11/contrastive-sentiment-v1")
 
 _TRIPLETS_PATH = os.path.join(
@@ -60,9 +58,10 @@ _model = None
 _centroids = None
 
 
-def _get_model() -> SentenceTransformer:
+def _get_model() -> "SentenceTransformer":
     global _model
     if _model is None:
+        from sentence_transformers import SentenceTransformer
         _model = SentenceTransformer(_MODEL_NAME)
     return _model
 
@@ -116,6 +115,7 @@ def tag_sentiment(text: str) -> str:
     if not text or not text.strip():
         return "neutral"
 
+    from sentence_transformers import util
     model = _get_model()
     centroids = _get_centroids()
 

@@ -21,16 +21,15 @@ Two integration paths for Member 2's real model, once handed over:
       changes.
 """
 
-from sentence_transformers import SentenceTransformer, util
-
 _MODEL_NAME = "navneet11/contrastive-relevance-v1" 
 
 _model = None  
 
 
-def _get_model() -> SentenceTransformer:
+def _get_model() -> "SentenceTransformer":
     global _model
     if _model is None:
+        from sentence_transformers import SentenceTransformer
         _model = SentenceTransformer(_MODEL_NAME)
     return _model
 
@@ -47,6 +46,7 @@ def score_relevance(thesis: str, news_text: str) -> float:
     if not news_text or not news_text.strip():
         return 0.0
 
+    from sentence_transformers import util
     model = _get_model()
     embeddings = model.encode([thesis, news_text], convert_to_tensor=True)
     return util.cos_sim(embeddings[0], embeddings[1]).item()
