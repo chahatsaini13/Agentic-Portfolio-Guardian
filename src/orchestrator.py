@@ -5,6 +5,7 @@ Orchestrator Agent - Portfolio Guardian
 import argparse
 import json
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from typing import TypedDict, Optional
 
@@ -15,6 +16,12 @@ from src.agents.portfolio_health_agent import load_portfolio, run_full_analysis
 from src.agents.investment_thesis_agent import run as run_thesis_agent
 from src.agents.market_intelligence_agent import run_for_holding as run_market_intelligence
 from src.agents.early_warning_agent import run_for_holding as run_early_warning
+
+# Article titles contain characters such as the rupee sign; a redirected stdout on Windows
+# defaults to cp1252 and would raise UnicodeEncodeError from print().
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 THESES_PATH = "data/theses.json"
 
