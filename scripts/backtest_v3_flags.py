@@ -60,7 +60,7 @@ def facts_block(feats):
     return ("\n\nPRECOMPUTED FACTS (calculated in code; treat as correct, do not recompute):\n"
             f"- trailing return over the lookback window: {r * 100:.1f}%\n"
             f"- trailing return is below -30%: {yn(r < -0.30)}\n"
-            f"- max drawdown is below -40%: {yn(feats["max_drawdown"] < -0.40)}\n")
+            f"- max drawdown is below -40%: {yn(feats['max_drawdown'] < -0.40)}\n")
 
 
 def run_llm(cases, log_path):
