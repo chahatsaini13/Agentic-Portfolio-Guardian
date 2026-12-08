@@ -38,6 +38,8 @@ import json
 import os
 import datetime
 
+from src import storage
+
 LATEST_STATE_PATH = "results/latest_state.json"
 VERDICT_HISTORY_DIR = "results/verdict_history"
 
@@ -56,6 +58,10 @@ def save_latest_state(final_state: dict, path: str = LATEST_STATE_PATH) -> None:
         "errors": final_state.get("errors", []),
         "last_updated": _now_iso(),
     }
+    user = storage.user_from_path(path) if storage.enabled() else None
+    if user:
+        storage.put_state(user, json.loads(json.dumps(payload, default=str)))
+        return
     with open(path, "w") as f:
         json.dump(payload, f, indent=2, default=str)
 
@@ -64,6 +70,9 @@ def load_latest_state(path: str = LATEST_STATE_PATH):
     """Returns the cached payload, or None if nothing has run yet - the
     dashboard should show an empty/"no data yet" state in that case, not
     crash."""
+    user = storage.user_from_path(path) if storage.enabled() else None
+    if user:
+        return storage.get_state(user)
     if not os.path.exists(path):
         return None
     with open(path) as f:
@@ -89,6 +98,8 @@ def append_verdict_history(final_state: dict, directory: str = VERDICT_HISTORY_D
     final_output = final_state.get("final_output") or {}
     per_holding = {h["ticker"]: h for h in final_output.get("per_holding", [])}
     per_holding_raw = final_state.get("per_holding_results", {})
+    user = storage.user_from_path(directory) if storage.enabled() else None
+    db_entries = []
 
     for h in final_state.get("holdings", []):
         ticker = h["ticker"]
@@ -101,6 +112,10 @@ def append_verdict_history(final_state: dict, directory: str = VERDICT_HISTORY_D
             "key_changes": raw_thesis.get("key_changes", []),
         }
 
+        if user:
+            db_entries.append({"ticker": ticker, **entry})
+            continue
+
         path = _ticker_history_path(ticker, directory)
         if os.path.exists(path):
             with open(path) as f:
@@ -111,10 +126,16 @@ def append_verdict_history(final_state: dict, directory: str = VERDICT_HISTORY_D
         with open(path, "w") as f:
             json.dump(history, f, indent=2, default=str)
 
+    if db_entries:
+        storage.append_verdicts(user, json.loads(json.dumps(db_entries, default=str)))
+
 
 def load_verdict_history(ticker: str, directory: str = VERDICT_HISTORY_DIR) -> list:
     """Full history for one ticker, oldest first. Empty list if the
     ticker has never been run yet."""
+    user = storage.user_from_path(directory) if storage.enabled() else None
+    if user:
+        return storage.list_verdicts(user, ticker)
     path = _ticker_history_path(ticker, directory)
     if not os.path.exists(path):
         return []

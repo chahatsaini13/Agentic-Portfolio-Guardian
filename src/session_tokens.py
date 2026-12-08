@@ -14,7 +14,7 @@ import secrets
 import threading
 import time
 
-from src import user_store
+from src import storage, user_store
 
 DEFAULT_TTL_SECONDS = 7 * 24 * 3600
 _lock = threading.Lock()
@@ -45,6 +45,9 @@ def _save(data: dict) -> None:
 def create_token(username: str, ttl_seconds: int = DEFAULT_TTL_SECONDS, now: float | None = None) -> str:
     now = time.time() if now is None else now
     token = secrets.token_urlsafe(32)
+    if storage.enabled():
+        storage.put_session(_hash(token), username, now + ttl_seconds, now)
+        return token
     with _lock:
         data = _load()
         data = {h: r for h, r in data.items() if r.get("expires", 0) > now}
@@ -57,6 +60,15 @@ def validate_token(token: str, now: float | None = None) -> str | None:
     if not token or not isinstance(token, str):
         return None
     now = time.time() if now is None else now
+    if storage.enabled():
+        found = storage.get_session(_hash(token))
+        if found is None:
+            return None
+        username, expires = found
+        if expires <= now:
+            storage.delete_session(_hash(token))
+            return None
+        return username
     with _lock:
         data = _load()
         rec = data.get(_hash(token))
@@ -72,6 +84,8 @@ def validate_token(token: str, now: float | None = None) -> str | None:
 def delete_token(token: str) -> bool:
     if not token or not isinstance(token, str):
         return False
+    if storage.enabled():
+        return storage.delete_session(_hash(token))
     with _lock:
         data = _load()
         if _hash(token) not in data:
