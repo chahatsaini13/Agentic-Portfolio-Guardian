@@ -73,6 +73,8 @@ def severity_kind(sev):
 
 
 def load_theses_file(path: str = None) -> dict:
+    if is_user_mode() and path in (None, active_paths()["theses"]):
+        return user_store.load_theses(st.session_state["user"])
     path = path or active_paths()["theses"]
     if not os.path.exists(path):
         return {}
@@ -81,6 +83,9 @@ def load_theses_file(path: str = None) -> dict:
 
 
 def save_theses_file(theses: dict, path: str = None):
+    if is_user_mode() and path in (None, active_paths()["theses"]):
+        user_store.save_theses(st.session_state["user"], theses)
+        return
     path = path or active_paths()["theses"]
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
