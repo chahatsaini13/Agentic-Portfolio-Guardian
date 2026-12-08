@@ -29,6 +29,8 @@ import shutil
 import tempfile
 from datetime import datetime, timezone
 
+from src import storage
+
 DEMO_USER = "__demo__"          # session marker for "no account, sample data"
 MIN_PASSWORD_LEN = 8
 MAX_HOLDINGS = 12               # every holding costs several LLM calls
@@ -74,13 +76,16 @@ def user_paths(username: str) -> dict:
     if not _USERNAME_RE.match(name):
         raise ValueError("invalid username")
     base = os.path.join(users_dir(), name)
-    return {
+    paths = {
         "dir": base,
         "portfolio": os.path.join(base, "portfolio.csv"),
         "theses": os.path.join(base, "theses.json"),
         "state": os.path.join(base, "latest_state.json"),
         "history_dir": os.path.join(base, "verdict_history"),
     }
+    if storage.enabled():
+        storage.restore_user_files(name, paths)
+    return paths
 
 
 def has_portfolio(username: str) -> bool:
@@ -135,24 +140,29 @@ def register_user(username: str, password: str) -> tuple[bool, str]:
         return False, "Username must be 3-20 characters: letters, digits or underscore."
     if len(password or "") < MIN_PASSWORD_LEN:
         return False, f"Password must be at least {MIN_PASSWORD_LEN} characters."
-    users = _load_users()
+    users = {} if storage.enabled() else _load_users()
     if name in users:
         return False, "That username is already taken."
     salt = secrets.token_bytes(16)
-    users[name] = {
+    record = {
         "salt": salt.hex(),
         "iterations": PBKDF2_ITERATIONS,
         "hash": _hash_password(password, salt, PBKDF2_ITERATIONS),
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    _save_users(users)
+    if storage.enabled():
+        if not storage.create_user(name, record):
+            return False, "That username is already taken."
+    else:
+        users[name] = record
+        _save_users(users)
     os.makedirs(user_paths(name)["dir"], exist_ok=True)
     return True, "Account created."
 
 
 def verify_user(username: str, password: str) -> bool:
     name = normalize_username(username)
-    record = _load_users().get(name)
+    record = storage.get_user(name) if storage.enabled() else _load_users().get(name)
     if record is None:
         # do the same amount of work so timing does not reveal whether the
         # username exists
@@ -253,7 +263,12 @@ def save_portfolio(username: str, rows: list) -> None:
     state belongs to the old portfolio, so it is cleared. Theses of tickers
     that are no longer held are dropped. Verdict history is kept."""
     paths = user_paths(username)
-    _atomic_write(paths["portfolio"], _rows_to_csv(rows))
+    text = _rows_to_csv(rows)
+    if storage.enabled():
+        name = normalize_username(username)
+        storage.put_portfolio(name, text)
+        storage.delete_state(name)
+    _atomic_write(paths["portfolio"], text)
     if os.path.exists(paths["state"]):
         os.remove(paths["state"])
     held = {r["ticker"] for r in rows}
@@ -288,12 +303,23 @@ def save_theses(username: str, theses: dict) -> None:
     clean = {
         str(t): str(v).strip() for t, v in theses.items() if str(v).strip()
     }
-    _atomic_write(user_paths(username)["theses"], json.dumps(clean, indent=2))
+    path = user_paths(username)["theses"]
+    if storage.enabled():
+        storage.put_theses(normalize_username(username), clean)
+    _atomic_write(path, json.dumps(clean, indent=2))
 
 
 def copy_sample(username: str) -> None:
     """Give a new account the project's sample portfolio and theses."""
     paths = user_paths(username)
+    if storage.enabled():
+        name = normalize_username(username)
+        with open(SAMPLE_PORTFOLIO_PATH, encoding="utf-8-sig", newline="") as f:
+            storage.put_portfolio(name, f.read())
+        if os.path.exists(SAMPLE_THESES_PATH):
+            with open(SAMPLE_THESES_PATH, encoding="utf-8") as f:
+                storage.put_theses(name, json.load(f))
+        storage.delete_state(name)
     os.makedirs(paths["dir"], exist_ok=True)
     shutil.copyfile(SAMPLE_PORTFOLIO_PATH, paths["portfolio"])
     if os.path.exists(SAMPLE_THESES_PATH):
