@@ -2,10 +2,12 @@
 Single entry point for every LLM call in the project.
 
 LLM_PROVIDER=ollama (default) -> local Ollama server.
-LLM_PROVIDER=api              -> hosted API (not implemented yet).
+LLM_PROVIDER=api              -> any OpenAI-compatible API, set with
+                                 LLM_API_BASE, LLM_API_KEY and LLM_MODEL.
 """
 
 import os
+import time
 
 import requests
 from dotenv import load_dotenv
@@ -22,7 +24,7 @@ def call_llm(prompt: str, json_mode: bool = False,
     if provider == "ollama":
         return _call_ollama(prompt, json_mode, temperature, num_predict)
     if provider == "api":
-        raise NotImplementedError("LLM_PROVIDER=api is not implemented yet.")
+        return _call_api(prompt, json_mode, temperature, num_predict)
     raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (use 'ollama' or 'api')")
 
 
@@ -41,3 +43,32 @@ def _call_ollama(prompt, json_mode, temperature, num_predict) -> str:
     resp = requests.post(OLLAMA_URL, json=body, timeout=300)
     resp.raise_for_status()
     return resp.json()["response"]
+
+
+def _call_api(prompt, json_mode, temperature, num_predict) -> str:
+    missing = [n for n in ("LLM_API_BASE", "LLM_API_KEY", "LLM_MODEL") if not os.environ.get(n)]
+    if missing:
+        raise ValueError(f"LLM_PROVIDER=api needs: {', '.join(missing)}")
+
+    body = {"model": os.environ["LLM_MODEL"], "messages": [{"role": "user", "content": prompt}]}
+    if temperature is not None:
+        body["temperature"] = temperature
+    if num_predict is not None:
+        body["max_tokens"] = num_predict
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+
+    url = os.environ["LLM_API_BASE"].rstrip("/") + "/chat/completions"
+    headers = {"Authorization": f"Bearer {os.environ['LLM_API_KEY']}"}
+    for attempt in range(3):
+        resp = requests.post(url, json=body, headers=headers, timeout=120)
+        if resp.status_code != 429 or attempt == 2:
+            break
+        # free tiers rate-limit quickly: wait as told, up to 30 s
+        try:
+            wait = float(resp.headers.get("retry-after", 5))
+        except ValueError:
+            wait = 5.0
+        time.sleep(min(wait, 30))
+    resp.raise_for_status()
+    return resp.json()["choices"][0]["message"]["content"]
