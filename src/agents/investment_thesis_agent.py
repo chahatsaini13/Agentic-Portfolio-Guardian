@@ -156,7 +156,10 @@ before or after, in exactly this shape:
 
 
 def call_ollama(prompt: str) -> str:
-    return call_llm(prompt, temperature=0, num_predict=500)
+    return call_llm(prompt, json_mode=True, temperature=0, num_predict=500)
+
+
+VALID_STATUSES = ("HOLDS", "WEAKENING", "BROKEN")
 
 
 def parse_model_output(raw: str) -> dict:
@@ -169,16 +172,23 @@ def parse_model_output(raw: str) -> dict:
         cleaned = cleaned.replace("json\n", "", 1)
 
     try:
-        return json.loads(cleaned)
+        parsed = json.loads(cleaned)
     except json.JSONDecodeError:
-        print("[warn] Model did not return clean JSON. Raw output below:\n")
-        print(raw)
-        return {
-            "ticker": None,
-            "thesis_status": "PARSE_ERROR",
-            "reasoning": raw,
-            "key_changes": [],
-        }
+        parsed = None
+
+    if isinstance(parsed, dict):
+        status = str(parsed.get("thesis_status", "")).strip().upper()
+        if status in VALID_STATUSES:
+            return {**parsed, "thesis_status": status}
+
+    print("[warn] Model output is not JSON with a valid thesis_status. Raw output below:\n")
+    print(raw)
+    return {
+        "ticker": None,
+        "thesis_status": "PARSE_ERROR",
+        "reasoning": raw,
+        "key_changes": [],
+    }
 
 
 def log_result(ticker, thesis, threshold, fetched_count, kept_count, result, log_path="results/week3_log.json"):
