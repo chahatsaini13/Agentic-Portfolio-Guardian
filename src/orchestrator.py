@@ -16,6 +16,7 @@ from src.agents.portfolio_health_agent import load_portfolio, run_full_analysis
 from src.agents.investment_thesis_agent import run as run_thesis_agent
 from src.agents.market_intelligence_agent import run_for_holding as run_market_intelligence
 from src.agents.early_warning_agent import run_for_holding as run_early_warning
+from src.agents.news_fetcher import get_holding_news
 
 # Article titles contain characters such as the rupee sign; a redirected stdout on Windows
 # defaults to cp1252 and would raise UnicodeEncodeError from print().
@@ -62,6 +63,7 @@ def _gather(jobs, fn):
 class PortfolioGuardianState(TypedDict):
     holdings: list
     theses: dict
+    company_news: dict
     portfolio_health_result: Optional[dict]
     per_holding_results: dict
     errors: list
@@ -94,9 +96,30 @@ def make_portfolio_health_node(filepath: str, fetch_prices: bool = True, fetch_m
     return node
 
 
-def _thesis_job(ticker, thesis):
+def news_fetch_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+    print("[orchestrator] news_fetch_node: fetching news once per holding ...")
+    done = _gather([(h["ticker"],) for h in state["holdings"]], get_holding_news)
+    for h in state["holdings"]:
+        ticker = h["ticker"]
+        bundle, exc = done[ticker]
+        if exc is not None:
+            print(f"  [error] {ticker}: news fetch failed - {exc}")
+            state["errors"].append({"node": "news_fetch_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+            # an empty bundle stops the three agents from each retrying
+            bundle = {"company": ticker.split(".")[0], "articles": []}
+        state["company_news"][ticker] = bundle
+    print("[orchestrator] news_fetch_node: done.")
+    return state
+
+
+def _news_args(state, ticker):
+    bundle = state.get("company_news", {}).get(ticker)
+    return (bundle,) if bundle else ()
+
+
+def _thesis_job(ticker, thesis, news=None):
     print(f"  [running] {ticker} ...")
-    return run_thesis_agent(ticker, thesis)
+    return run_thesis_agent(ticker, thesis, **({"news": news} if news else {}))
 
 
 def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
@@ -108,7 +131,7 @@ def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     for h in state["holdings"]:
         thesis = state["theses"].get(h["ticker"])
         if thesis:
-            jobs.append((h["ticker"], thesis))
+            jobs.append((h["ticker"], thesis, *_news_args(state, h["ticker"])))
     done = _gather(jobs, _thesis_job)
 
     for h in state["holdings"]:
@@ -135,9 +158,9 @@ def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     return state
 
 
-def _market_job(ticker):
+def _market_job(ticker, news=None):
     print(f"  [running] {ticker} ...")
-    return run_market_intelligence(ticker)
+    return run_market_intelligence(ticker, news)
 
 
 def market_intelligence_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
@@ -145,7 +168,7 @@ def market_intelligence_node(state: PortfolioGuardianState) -> PortfolioGuardian
     from src.agents.sentiment_tagger import tag_sentiment
     _warm_up(lambda: tag_sentiment("warm up"))
 
-    done = _gather([(h["ticker"],) for h in state["holdings"]], _market_job)
+    done = _gather([(h["ticker"], *_news_args(state, h["ticker"])) for h in state["holdings"]], _market_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
         result, exc = done[ticker]
@@ -162,17 +185,19 @@ def market_intelligence_node(state: PortfolioGuardianState) -> PortfolioGuardian
     return state
 
 
-def _early_warning_job(ticker):
+def _early_warning_job(ticker, news=None):
     print(f"  [running] {ticker} ...")
-    return run_early_warning(ticker)
+    return run_early_warning(ticker, news)
 
 
 def early_warning_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
     print("[orchestrator] early_warning_node: running early warning agent per holding ...")
     from src.agents.redflag_detector import redflag_score
     _warm_up(lambda: redflag_score("warm up"))
+    from src.agents.relevance_scorer import score_relevance
+    _warm_up(lambda: score_relevance("warm up", "warm up"))
 
-    done = _gather([(h["ticker"],) for h in state["holdings"]], _early_warning_job)
+    done = _gather([(h["ticker"], *_news_args(state, h["ticker"])) for h in state["holdings"]], _early_warning_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
         alerts, exc = done[ticker]
@@ -221,13 +246,15 @@ def merge_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
 def build_graph(filepath: str, fetch_prices: bool = True, fetch_market: bool = True):
     graph = StateGraph(PortfolioGuardianState)
     graph.add_node("portfolio_health_node", make_portfolio_health_node(filepath, fetch_prices, fetch_market))
+    graph.add_node("news_fetch_node", news_fetch_node)
     graph.add_node("thesis_node", thesis_node)
     graph.add_node("market_intelligence_node", market_intelligence_node)
     graph.add_node("early_warning_node", early_warning_node)
     graph.add_node("merge_node", merge_node)
 
     graph.set_entry_point("portfolio_health_node")
-    graph.add_edge("portfolio_health_node", "thesis_node")
+    graph.add_edge("portfolio_health_node", "news_fetch_node")
+    graph.add_edge("news_fetch_node", "thesis_node")
     graph.add_edge("thesis_node", "market_intelligence_node")
     graph.add_edge("market_intelligence_node", "early_warning_node")
     graph.add_edge("early_warning_node", "merge_node")
@@ -246,6 +273,7 @@ def run(filepath: str, limit: int = None, fetch_prices: bool = True, fetch_marke
     initial_state: PortfolioGuardianState = {
         "holdings": holdings,
         "theses": theses,
+        "company_news": {},
         "portfolio_health_result": None,
         "per_holding_results": {},
         "errors": [],

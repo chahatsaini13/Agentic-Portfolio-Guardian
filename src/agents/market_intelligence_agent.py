@@ -4,10 +4,8 @@ Market Intelligence Agent - Portfolio Guardian
 Third agent in the pipeline. For every holding in the portfolio, this:
   1. Loads holdings via load_portfolio() (same loader Portfolio Health
      Agent uses - one CSV, one contract, no duplicate parsing logic).
-  2. Pulls recent news per holding (NewsAPI), same request shape as
-     investment_thesis_agent.py's fetch_news() - just without a thesis
-     to keyword-filter on, since this agent isn't checking a thesis,
-     it's summarizing "what's going on" for a holding.
+  2. Takes the holding's news from news_fetcher (one fetch shared with
+     the Thesis and Early Warning agents).
   3. Tags each article's sentiment via sentiment_tagger.tag_sentiment()
      (placeholder now, Member 2's contrastive model later - see that
      module's docstring).
@@ -26,12 +24,12 @@ import json
 import os
 
 import requests
-import yfinance as yf
 from dotenv import load_dotenv
 
 from src.agents.portfolio_health_agent import load_portfolio
 from src.agents.news_filter import filter_news_by_relevance
 from src.agents.sentiment_tagger import tag_sentiment
+from src.agents.news_fetcher import get_holding_news
 from src.llm_client import call_llm
 
 # filter_news_by_relevance() takes any two texts to embed and compare -
@@ -49,61 +47,8 @@ load_dotenv()
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")
-NEWSAPI_KEY = os.environ.get("NEWSAPI_KEY")
 
-
-def fetch_company_name(ticker: str) -> str:
-    """yfinance long/short name for a ticker, falls back to the ticker
-    itself if the lookup fails - one bad ticker shouldn't kill the run."""
-    try:
-        info = yf.Ticker(ticker).info
-        return info.get("longName") or info.get("shortName") or ticker.split(".")[0]
-    except Exception as e:
-        print(f"[warn] could not fetch company name for {ticker}: {e}")
-        return ticker.split(".")[0]
-
-
-def fetch_news(company: str, page_size: int = 5) -> list:
-    """Pull recent headlines for a company. Same NewsAPI request shape as
-    investment_thesis_agent.py's fetch_news() - no thesis keywords here
-    since this agent summarizes general developments, not thesis-fit."""
-    if not NEWSAPI_KEY:
-        print("[warn] NEWSAPI_KEY not set - skipping news for this holding.")
-        return []
-
-    resp = requests.get(
-        "https://newsapi.org/v2/everything",
-        params={
-            "q": company,
-            "language": "en",
-            "sortBy": "publishedAt",
-            "pageSize": page_size,
-            "apiKey": NEWSAPI_KEY,
-        },
-        timeout=10,
-    )
-
-    if resp.status_code != 200:
-        print(f"[warn] NewsAPI returned {resp.status_code}: {resp.text[:200]}")
-        return []
-
-    articles = resp.json().get("articles", [])
-    articles = [
-        a for a in articles
-        if company.lower().split()[0] in (
-            (a.get("title") or "") + " " + (a.get("description") or "")
-        ).lower()
-    ]
-
-    return [
-        {
-            "title": a.get("title"),
-            "description": a.get("description"),
-            "source": (a.get("source") or {}).get("name"),
-            "published_at": a.get("publishedAt"),
-        }
-        for a in articles
-    ]
+MAX_ARTICLES = 5
 
 
 def tag_news_sentiment(news: list) -> list:
@@ -191,14 +136,15 @@ def parse_summary_output(raw: str) -> str:
         return raw.strip()
 
 
-def run_for_holding(ticker: str) -> dict:
+def run_for_holding(ticker: str, news: dict = None) -> dict:
     """One holding, start to finish. Returns the structured per-holding
     output - this is the shape the Orchestrator will eventually consume."""
-    print(f"  [1/5] Resolving company name for {ticker} ...")
-    company = fetch_company_name(ticker)
-
-    print(f"  [2/5] Fetching news for {company} ...")
-    news = fetch_news(company)
+    if news is None:
+        print(f"  [1/5] Resolving company name and fetching news for {ticker} ...")
+        news = get_holding_news(ticker)
+    company = news["company"]
+    print(f"  [2/5] Using news for {company} ...")
+    news = news["articles"][:MAX_ARTICLES]
 
     print(f"  [3/5] Filtering for relevance to {company} ...")
     relevant_news = filter_news_by_relevance(company, news, threshold=NEWS_RELEVANCE_THRESHOLD)

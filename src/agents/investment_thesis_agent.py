@@ -16,20 +16,21 @@ import argparse
 import json
 import os
 import sys
-import re
 import datetime
 
 import requests
 import yfinance as yf
 from dotenv import load_dotenv
 from src.agents.news_filter import filter_news_by_relevance, DEFAULT_RELEVANCE_THRESHOLD
+from src.agents.news_fetcher import fetch_company_news
 from src.llm_client import call_llm
 
 load_dotenv()  # reads .env in the current directory, sets values into os.environ
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")  # change to whatever you've pulled
-NEWSAPI_KEY = os.environ.get("NEWSAPI_KEY")  # set this in your .env file, see .env.example
+
+MAX_PROMPT_ARTICLES = 15  # keeps the prompt inside a small local context window
 
 
 def _to_pct(value):
@@ -62,64 +63,6 @@ def fetch_fundamentals(ticker: str) -> dict:
         "sector": info.get("sector"),
         "long_name": info.get("longName") or info.get("shortName"),
     }
-
-def extract_keywords(text: str) -> str:
-    stop_words = {
-        "i", "bought", "this", "because", "will", "drive",
-        "the", "a", "an", "and", "to", "for", "of"
-    }
-
-    words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
-
-    keywords = [
-        word for word in words
-        if word not in stop_words
-    ]
-
-    return " ".join(keywords)
-
-def fetch_news(company: str, thesis: str, page_size: int = 15) -> list:
-    """Pull recent headlines relevant to the company and investment thesis.
-    Returns a list of {title, description, source, published_at} dicts."""
-    if not NEWSAPI_KEY:
-        print("[warn] NEWSAPI_KEY not set - skipping news, agent will reason on fundamentals only.")
-        return []
-    
-    keywords = extract_keywords(thesis)
-    resp = requests.get(
-        "https://newsapi.org/v2/everything",
-        params={
-            "q": f'{company} {keywords}',
-            "language": "en",
-            "sortBy": "publishedAt",
-            "pageSize": page_size,
-            "apiKey": NEWSAPI_KEY,
-        },
-        timeout=20,
-    )
-
-    if resp.status_code != 200:
-        print(f"[warn] NewsAPI returned {resp.status_code}: {resp.text[:200]}")
-        return []
-
-    articles = resp.json().get("articles", [])
-    articles = [
-        a for a in articles
-        if company.lower().split()[0] in (
-            (a.get("title") or "") + " " + (a.get("description") or "")
-        ).lower()
-    ]
-    
-    return [
-        {
-            "title": a.get("title"),
-            "description": a.get("description"),
-            "source": (a.get("source") or {}).get("name"),
-            "published_at": a.get("publishedAt"),
-        }
-        for a in articles
-    ]
-
 
 def build_prompt(ticker: str, thesis: str, fundamentals: dict, news: list) -> str:
     """One prompt, everything the model needs to reason, nothing it has to guess."""
@@ -213,18 +156,23 @@ def log_result(ticker, thesis, threshold, fetched_count, kept_count, result, log
         json.dump(log, f, indent=2)
 
 
-def run(ticker: str, thesis: str, threshold: float = DEFAULT_RELEVANCE_THRESHOLD) -> dict:
+def run(ticker: str, thesis: str, threshold: float = DEFAULT_RELEVANCE_THRESHOLD,
+        news: dict = None) -> dict:
     print(f"[1/4] Fetching fundamentals for {ticker} ...")
     fundamentals = fetch_fundamentals(ticker)
 
     print(f"[2/4] Fetching news ...")
-    company_query = fundamentals.get("long_name") or ticker.split(".")[0]
-    news = fetch_news(company_query, thesis)
+    if news is None:
+        company = fundamentals.get("long_name") or ticker.split(".")[0]
+        news = fetch_company_news(ticker, company)
+    else:
+        news = news["articles"]
     fetched_count = len(news)
     print(f"  fetched {fetched_count} article(s) before filtering")
 
     print(f"[2.5/4] Filtering news by relevance ...")
     news = filter_news_by_relevance(thesis, news, threshold=threshold)
+    news = news[:MAX_PROMPT_ARTICLES]
     kept_count = len(news)
     print(f"  kept {kept_count} of the fetched articles above threshold {threshold}")
 

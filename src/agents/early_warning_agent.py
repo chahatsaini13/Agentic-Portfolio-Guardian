@@ -4,9 +4,8 @@ Early Warning Agent - Portfolio Guardian
 Fourth agent in the pipeline. For every holding in the portfolio, this:
   1. Loads holdings via load_portfolio() (same loader Portfolio Health
      and Market Intelligence agents use).
-  2. Pulls recent news per holding - reuses market_intelligence_agent.py's
-     fetch_company_name()/fetch_news() as-is, same request shape as every
-     other agent's news fetch (see investment_thesis_agent.py's original).
+  2. Takes the holding's news from news_fetcher (shared fetch) and drops
+     articles that are not relevant to the company.
   3. Runs each article through redflag_detector.redflag_score() (rule-based
      placeholder now, Member 2's contrastive anomaly detector later - see
      that module's docstring) and classify_flag_type() for a category label.
@@ -32,7 +31,8 @@ import requests
 from dotenv import load_dotenv
 
 from src.agents.portfolio_health_agent import load_portfolio
-from src.agents.market_intelligence_agent import fetch_company_name, fetch_news
+from src.agents.news_fetcher import get_holding_news
+from src.agents.news_filter import filter_news_by_relevance
 from src.agents.redflag_detector import check_signal_agreement, is_red_flag, classify_flag_type
 from src.llm_client import call_llm
 
@@ -40,6 +40,20 @@ load_dotenv()
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")
+
+MAX_ARTICLES = 5
+# Same company-name anchor and threshold as Market Intelligence. Not tuned.
+NEWS_RELEVANCE_THRESHOLD = 0.3
+
+
+def filter_relevant(company: str, news: list) -> list:
+    """Relevance filter before flagging. If the model cannot be loaded, keep
+    the company-matched articles rather than hide a possible red flag."""
+    try:
+        return filter_news_by_relevance(company, news, threshold=NEWS_RELEVANCE_THRESHOLD)
+    except Exception as e:  # model load / Hugging Face auth failure
+        print(f"  [warn] relevance filter unavailable: {type(e).__name__}: {e}")
+        return news
 
 
 def detect_flags(news: list) -> list:
@@ -152,15 +166,16 @@ def score_severity(ticker: str, company: str, article: dict) -> dict:
         return {"severity": "MEDIUM", "reasoning": "Severity unavailable - could not reach local Ollama server."}
 
 
-def run_for_holding(ticker: str) -> list:
+def run_for_holding(ticker: str, news: dict = None) -> list:
     """One holding, start to finish. Returns a list of structured alerts
     (empty list if nothing was flagged) - this is the shape the
     Orchestrator will eventually consume alongside the other 3 agents."""
-    print(f"  [1/4] Resolving company name for {ticker} ...")
-    company = fetch_company_name(ticker)
-
-    print(f"  [2/4] Fetching news for {company} ...")
-    news = fetch_news(company)
+    if news is None:
+        print(f"  [1/4] Resolving company name and fetching news for {ticker} ...")
+        news = get_holding_news(ticker)
+    company = news["company"]
+    print(f"  [2/4] Filtering news for relevance to {company} ...")
+    news = filter_relevant(company, news["articles"][:MAX_ARTICLES])
 
     print(f"  [3/4] Running red-flag detection on {len(news)} article(s) ...")
     flagged = detect_flags(news)
