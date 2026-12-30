@@ -1,261 +1,158 @@
-# Project Roadmap — Agentic AI Portfolio Guardian
+# Project Roadmap: Agentic AI Portfolio Guardian
 
-**Duration:** 9–10 weeks
-**Team:** Member 1 (Chahat Saini), Member 2 (Navneet Sah)
+**Duration:** 15 weeks · **Team:** Chahat Saini, Navneet Sah
+**Goal:** deploy the full web app, finish BTP Part 2 and draft the conference paper.
 
-Status legend: ✅ Completed · 🔄 In Progress · ⬜ Not Started
-
-## Contrastive Learning Integration
-Per supervisor's suggestion, we're incorporating contrastive learning at
-points where the underlying task is fundamentally about similarity or
-separation, rather than bolting it on everywhere it doesn't fit:
-
-- **News relevance filtering (Week 3):** learn embeddings that pull
-  thesis-relevant news closer together and push irrelevant news further
-  apart, instead of relying on keyword overlap alone.
-- **Sentiment tagging (Week 5):** fine-tune sentence embeddings
-  contrastively (SimCSE-style, using Financial PhraseBank as labeled
-  anchor pairs) so similar-sentiment financial text clusters together in
-  embedding space — expected to outperform generic off-the-shelf
-  embeddings on our benchmark.
-- **Red-flag detection (Week 6):** treat this as anomaly detection —
-  contrastively train embeddings so "routine business news" and
-  "red-flag news" (management change, litigation, downgrades) separate
-  into distinguishable clusters, supplementing rule-based keyword
-  matching with a learned signal.
-- **Evaluation (Week 9):** measure whether the contrastive embeddings
-  actually improved separation/accuracy over the baseline (keyword-only /
-  generic embeddings), using Financial PhraseBank labels as ground truth.
----
-
-## Week 1 — Setup & Foundations
-| Task | Owner |
-|---|---|
-| Repo structure, README, .gitignore, .env.example, requirements.txt | Member 1 |
-| Set up Ollama locally and verify prompt/response pipeline | Member 1 |
-| Research yfinance and NewsAPI, explore available endpoints | Member 2 |
-| Learn LangGraph basics (nodes, edges, state management) | Both |
-**Status: ✅ Completed**
-
-## Week 2 — Investment Thesis Agent (Initial Prototype) 
-| Task | Owner |
-|---|---|
-| Build stock price & fundamentals fetch using yfinance | Member 1 |
-| Build basic news retrieval using NewsAPI | Member 1 |
-| Design initial Ollama prompt to compare investment thesis with current market data | Member 1 |
-| Run the prototype on 2–3 sample stocks | Member 1 |
-| Prepare a working demo for supervisor review | Both |
-**Pipeline:**
-```
-Get stock price & fundamentals from yfinance → Get relevant news using NewsAPI
-→ Build combined prompt (thesis + fundamentals + news) → Send prompt to local Ollama model
-→ Parse model response into structured JSON
-```
-**Status: ✅ Completed**
-
-## Week 3 — Investment Thesis Agent (Refinement + Contrastive Filtering)
-| Task | Owner |
-|---|---|
-| Collect thesis-relevant vs irrelevant news pairs for training data | Member 2 |
-| Train/fine-tune contrastive embedding model on these pairs | Member 2 |
-| Replace keyword-based news filtering with embedding-similarity filtering | Member 1 |
-| Structure agent output (Thesis Holds / Weakened / Broken + reasoning) | Member 1 |
-| Expand testing to 5–10 sample stocks and log results | Both |
-| Write ADR: Why Ollama + Prompt Design, and why contrastive filtering over keyword matching | Member 2 |
-**Pipeline:**
-```
-Get stock price & fundamentals from yfinance → Get news using NewsAPI
-→ Embed thesis + news using contrastively-trained encoder
-→ Keep news above similarity threshold, discard the rest → Build combined prompt
-→ Send prompt to local Ollama model → Parse model response into JSON
-→ Validate output matches expected structure
-```
-**Status: ✅ Completed**
-
-## Week 4 — Portfolio Health Agent
-| Task | Owner |
-|---|---|
-| Load sample portfolio (holdings, sectors, weights) | Member 1 |
-| Compute diversification/concentration metrics | Member 1 |
-| Flag over-exposure to a sector/stock | Member 2 |
-| Output structured risk summary | Member 2 |
-**Pipeline:**
-```
-Load sample portfolio (holdings, sectors, weights) → Compute weight of each sector/stock
-→ Compute diversification/concentration score → Flag stocks/sectors that are over-exposed
-→ Build structured risk summary
-```
-**Status: ✅ Completed**
-
-## Week 5 — Market Intelligence Agent (with Contrastive Sentiment Tagging)
-| Task | Owner |
-|---|---|
-| Pull live market/news updates per holding | Member 1 |
-| Fine-tune sentence embeddings contrastively using Financial PhraseBank | Member 2 |
-| Tag sentiment using contrastive embedding space (nearest-cluster match) | Member 2 |
-| Summarize relevant developments using LLM | Member 1 |
-| Compare contrastive tagging accuracy vs generic embedding baseline | Both |
-**Pipeline:**
-```
-Get recent news for each holding → Embed news using contrastively fine-tuned
-sentence encoder → Tag sentiment via nearest cluster in embedding space
-→ Compare against Financial PhraseBank labels for accuracy
-→ Summarize key developments using local LLM → Build structured summary output
-```
-**Status: ✅ Completed**
-
-## Week 6 — Early Warning Agent (Contrastive Anomaly Detection)
-| Task | Owner |
-|---|---|
-| Label sample of "routine" vs "red-flag" news for training pairs | Member 1 |
-| Train contrastive embeddings to separate routine vs red-flag news | Member 2 |
-| Combine contrastive signal with rule-based keyword detection | Member 1 |
-| Score severity/urgency of each flag using LLM | Member 2 |
-| Output structured alerts | Both |
-| Prepare demo of all 4 agents (individually) for supervisor review | Both |
-**Pipeline:**
-```
-Get recent news for each holding → Embed news using contrastively trained encoder
-→ Flag news that falls in the "red-flag" cluster (anomaly signal)
-→ Cross-check against rule-based keyword detection → Score severity/urgency using LLM
-→ Build structured alert output
-```
-**Status: ✅ Completed**
-
-## Week 7 — Orchestrator Agent (LangGraph Integration)
-| Task | Owner |
-|---|---|
-| Define LangGraph state graph connecting all 4 agents | Member 1 |
-| Merge outputs into one coherent per-stock + per-portfolio insight | Member 1 |
-| Handle agent failures/timeouts gracefully | Member 1 |
-```
-Define shared state structure for LangGraph → Add each of the 4 agents as a graph node
-→ Connect nodes in the right order/logic → Run the full graph
-→ Merge all agent outputs into one combined insight → Handle failures/timeouts gracefully
-```
-*Future enhancement (post-MVP): Add a self-reflection step to agent outputs (Reflexion-style): after Ollama returns a verdict, a second pass checks whether the reasoning actually cites specific data/news points vs being generic, and re-prompts if weak. Natural fit once Orchestrator exists.*
-**Status: ✅ Completed**
-
-## Week 8 — Dashboard / UI Layer
-| Task | Owner |
-|---|---|
-| Decide + set up UI framework (Streamlit) | Member 1 |
-| Design views: thesis status, portfolio health, alerts feed | Member 1 |
-| Wire Orchestrator's JSON output into the UI | Both |
-
-Scope grew beyond the original 3-view plan into 9 pages: Dashboard,
-Portfolio, Risk, Thesis, Markets, Early Warning, Rebalancing, Reports,
-Settings — a single combined Dashboard overview plus separate detail
-pages per agent/topic, rather than one flat 3-section view.
-A History page was added later, so the dashboard now has 10 pages.
-**Pipeline:**
-```
-Load Orchestrator's combined JSON output (final_state["final_output"])
-→ Render single combined Dashboard (summary across all agents)
-→ Route to separate detail pages per topic: Portfolio, Risk, Thesis, Markets, Early Warning, Rebalancing, Reports
-→ Settings page for configuration
-→ Shared glass-panel UI pattern across all pages
-```
-**Status: ✅ Completed**
-
-## Week 9 — Evaluation (incl. Contrastive Embedding Quality)
-| Task | Owner |
-|---|---|
-| ✅ Validate sentiment agent accuracy against Financial PhraseBank — see ADR 0011 | Member 2 |
-| ✅ Measure contrastive embedding separation quality (e.g. cluster purity/silhouette score) vs generic embedding baseline — see ADR 0011 | Member 2 |
-| ✅ Backtest thesis-flip detection on historical NSE data (1990–2021) — fundamentals-only pilot (6 cases) see ADR 0012; scaled run (27 cases) see ADR 0014 (`docs/decisions/0014-scaled-backtest.md`) | Member 1 |
-| Document results in `docs/decisions/` | Both |
-| Full end-to-end demo for supervisor review | Both |
-**Pipeline:**
-```
-Load evaluation dataset (Financial PhraseBank / historical NSE data)
-→ Run agent on the dataset → Compute accuracy/backtest metrics
-→ Compare contrastive-embedding results vs generic-embedding baseline
-→ Log results and findings as an ADR
-```
-**Status: ✅ Completed**
-
-## Week 10 — Polish & Submission (buffer week)
-| Task | Owner |
-|---|---|
-| Clean up code, add docstrings/comments | Both |
-| ✅ Finalize README with screenshots/demo GIF | Member 1 |
-| Record demo video (if required for viva) | Member 2 |
-| Final push + tag release (v1.0) | Both |
-
-Additional polish already completed ahead of this week's original scope:
-- `.env.example` fix
-- Ollama timeout fix (`timeout=300` across all four agent files)
-- Failure-mode validation doc (`docs/validation/failure_mode_testing.md`)
-**Status: 🔄 In progress**
-
----
-
-## Remaining Work (as of 5 Dec 2026)
-
-Split: Navneet takes backtest / data / database; Chahat takes UI / docs / demo.
-
-| Item | Owner | Status |
+## Overview
+| Weeks | Phase | Status |
 |---|---|---|
-| "Not investment advice" notice on every page | Chahat | ✅ Done |
-| History page UI (`views/history.py`) | Chahat | ✅ Done: shows saved verdicts per ticker for the logged-in account (manual smoke test passed) |
-| Run history storage (`src/db.py`: `save_run`, `load_history`) | Navneet | Merged, but not wired into the app (nothing calls it yet) |
-| New 50-case backtest (new numbers to be added once available) | Navneet | ⏳ Pending |
-| Demo script + screenshots for the presentation | Chahat | ⏳ Pending |
-| Login, sign-up, demo user, first-time setup, per-account folders | Chahat | ✅ Done (manual smoke test passed on Windows; demo-grade security, see Known limitations) |
-| Faster Run Full Analysis (parallel holdings) | Chahat | ✅ Parallel mode merged (PR 16). Further speed-up with Navneet; 5 min target not met yet |
-| Code cleanup / docstrings, demo video, v1.0 tag | Both | ⏳ Pending |
+| 1–9 | Core system and evaluation | ✅ Completed |
+| 10–11 | Polish, accounts, hosting | ✅ Completed, except items moved to Week 15 |
+| 12–15 | BTP Part 2: fixes, experiments, deployment, paper (30 Dec – 26 Jan) | ⬜ Planned |
 
----
+## Week 1: Setup and foundations
+| Task | Owner |
+|---|---|
+| Repo structure and dependencies, Ollama pipeline | Chahat |
+| yfinance and NewsAPI research | Navneet |
+| LangGraph basics | Both |
 
-## Known limitations and measured timings (as of 5 Dec 2026)
+## Week 2: Investment Thesis Agent prototype
+| Task | Owner |
+|---|---|
+| Price, fundamentals and news fetch; first prompt; sample runs | Chahat |
+| Supervisor demo | Both |
 
-- Refreshing the browser page logs the user out (session state is per browser tab). Fix planned.
-- Startup: about 2-3 minutes from streamlit run app.py to the login page on the development laptop (Windows laptop; the MacBook below took 9 s, cause of the difference not identified).
-- On a MacBook (Python 3.11, llama3.2 on GPU, 8 holdings, 6 Dec 2026, stopwatch): startup 9 s (2 launches); Run Full Analysis about 3 min with the startup scheduled run disabled and 2 min 22 s with default settings (1 run each; run order not randomized, cache state not controlled).
-- Measured: 2 holdings, one profile run per setting, one machine: 209.8 s with 1 worker, 153.0 s with 4 workers (scripts/profile_run.py).
-- Measured: one end-to-end run from the command to results on screen, existing account, startup included: 12 min 15 s. The analysis part alone was not timed.
-- Verified 6 Dec 2026: Run Full Analysis with Ollama stopped (docs/validation/ollama_down_test_2026-12-06.md).
-- Not yet verified: whether parallel and sequential runs give the same verdicts.
+## Week 3: Thesis Agent and contrastive news filter
+| Task | Owner |
+|---|---|
+| Training pairs and contrastive relevance model, ADR | Navneet |
+| Embedding filter and structured verdict | Chahat |
+| Testing on more stocks | Both |
 
----
+## Week 4: Portfolio Health Agent
+| Task | Owner |
+|---|---|
+| Portfolio loading, diversification and concentration metrics | Chahat |
+| Over-exposure flags and risk summary | Navneet |
 
-## BTP Part 2 — Extension: Entity-Level Sentiment Generalization
+## Week 5: Market Intelligence Agent
+| Task | Owner |
+|---|---|
+| Live news per holding and LLM summary | Chahat |
+| Contrastive sentiment model and tagging | Navneet |
+| Comparison with generic embedding | Both |
 
-**Note:** This is a separate extension track, distinct from the core-scope
-Week 9 backtest task above — kept in its own section specifically to avoid
-the two being confused with each other again (this mix-up already happened
-once in an earlier supervisor discussion).
+## Week 6: Early Warning Agent
+| Task | Owner |
+|---|---|
+| Red-flag labels and keyword rules | Chahat |
+| Embedding detector and severity scoring | Navneet |
+| Structured alerts, four-agent demo | Both |
 
-**Goal:** Extend the existing contrastive sentiment model
-(`sentiment_tagger.py`, ADR 0006) from sentence-level (trained on Financial
-PhraseBank) to entity-level sentiment. This addresses a real gap in the
-current model: a single headline mentioning multiple companies with
-conflicting sentiment (e.g. "X gains as rival Y struggles") cannot be
-correctly tagged by a sentence-level model, since it can only assign one
-sentiment label to the whole sentence.
+## Week 7: Orchestrator
+| Task | Owner |
+|---|---|
+| LangGraph state graph, merged output, failure handling | Chahat |
 
-**Datasets:**
-- **SEntFiN 1.0** — 10,753 entity-tagged financial headlines. Used as
-  training data for building entity-level contrastive triplets (same
-  anchor/positive/negative shape as `build_sentiment_pairs.py`, adapted to
-  anchor on an (entity, headline) pair instead of the headline alone).
-- **FiQA 2018** — 1,173 headlines. Held out entirely as a cross-dataset
-  generalization test (never touched during training), so the resulting
-  accuracy number reflects generalization to a genuinely different source,
-  not just a held-out split of the same dataset.
+## Week 8: Dashboard
+| Task | Owner |
+|---|---|
+| Streamlit pages | Chahat |
+| Wiring orchestrator output into the UI | Both |
 
-**Method:** Same triplet-construction + `MultipleNegativesRankingLoss`
-fine-tuning approach used for the existing sentiment model
-(`build_sentiment_pairs.py` / ADR 0006), adapted so anchors are
-entity-level (a specific company mention within a headline) rather than
-whole-sentence.
+## Week 9: Evaluation
+| Task | Owner |
+|---|---|
+| Sentiment accuracy and embedding quality | Navneet |
+| Historical NSE backtest pilot | Chahat |
+| ADRs and end-to-end demo | Both |
 
-**Key papers/references:**
-- FinEntity (arXiv:2310.12406)
-- FinBERT (arXiv:1908.10063)
-- SEntFiN dataset paper
+## Week 10: Polish
+| Task | Owner |
+|---|---|
+| README with screenshots, Ollama timeout fix, failure-mode testing | Chahat |
+| Code cleanup, demo video, `v1.0` tag (moved to Week 15) | Both |
 
-**Status: ⬜ Not Started** — planning stage only right now.
+## Week 11: Accounts, speed and hosting
+| Task | Owner |
+|---|---|
+| Login, sessions, History page, parallel holdings, faster startup | Chahat |
+| 100-case backtest; seed-7 follow-up (50 of 100 run) | Navneet |
+| Database storage and hosted demo on Render + Neon (analysis still local) | Both |
 
----
+## Week 12 (30 Dec – 5 Jan): fix the base, freeze the evaluation rules
+| Task | Owner | Done when |
+|---|---|---|
+| Fix issues 1–3, 20; one shared news fetch per holding for all three news agents | Chahat | Tests added and passing |
+| Deployment spike: pick host, hosted LLM and news provider | Chahat | One holding analysed end to end in the cloud |
+| Daily news logger (title, description, ticker, date), started by 1 Jan | Navneet | Runs daily; terms of the source checked |
+| Get SEntFiN 1.0 and FiQA 2018, check licences, fix splits and FiQA score-to-label mapping | Navneet | Written in the protocol; no headline shared across splits |
+| Evaluation protocol: metrics, baselines, dev seeds, one unseen test seed | Navneet | Committed before any new experiment |
+| Issues 16–18; finish seed-7 run (label it exploratory) | Navneet (17 test: Chahat) | Closed in OPEN_ITEMS |
+| Confirm venue and scope with Dr. Bhatia | Both | Written decision |
+
+**Scoring rule:** primary metric is flag (WEAKENING or BROKEN) vs HOLDS against DECLINE/GROWTH, reported with balanced accuracy, macro-F1 and DECLINE recall.
+
+## Week 13 (6 – 12 Jan): data and anti-hallucination
+| Task | Owner | Done when |
+|---|---|---|
+| Thesis-verdict gold set: 150+ (thesis, evidence) cases, labelled independently | Both | Cohen's kappa reported, disagreements resolved |
+| Relevance set: 400+ real pairs, more theses; precision/recall/F1 at threshold | Navneet | Issues 5, 6 closed |
+| Red-flag set: 300+ real headlines, dev/test split, threshold tuned on dev only | Navneet | Issues 7, 8 closed |
+| Entity-level triplets from SEntFiN; baselines: current sentence model, generic MiniLM, FinBERT | Navneet | Baseline table on SEntFiN dev |
+| Self-verification: code checks every cited number against input, then one LLM critic pass | Chahat | Unsupported claims flagged and counted |
+| Compute thresholds in code; return INSUFFICIENT_EVIDENCE when data is thin | Chahat | Issue 9 closed |
+| `LLM_PROVIDER=api`, caching, skip LLM when no relevant news, Dockerfile | Chahat | Local and cloud both work |
+| Fix cross-listing bleed-through | Chahat | Issue 4 closed |
+
+## Week 14 (13 – 19 Jan): experiments and staging
+| Task | Owner | Done when |
+|---|---|---|
+| Error playbook built from dev-set mistakes only, then frozen | Navneet | Versioned playbook file |
+| Experiment grid: 2 models (llama3.2 + one larger) x 4 setups (base, code facts, + verifier, + playbook) on dev data | Navneet | Results table with confidence intervals |
+| Backtest at 500+ cases; same cases with ticker and date hidden | Navneet | Issues 10, 11 measured |
+| FinBERT on the PhraseBank split (note: it was fine-tuned on PhraseBank, so overlap favours it); 3 training seeds for fine-tuned models | Navneet | Mean and spread reported |
+| Train entity-level model (multi-company headlines reported separately) | Navneet | Beats or does not beat baselines on dev, recorded either way |
+| Pass the holding's company to the sentiment tagger in Market Intelligence | Chahat | "X gains as Y struggles" tagged per company; tests pass |
+| Parallel vs sequential agreement | Navneet | Issue 12 closed |
+| Staging deployment, login hardening, verifier status in UI, CI running tests | Chahat | Issues 14 (staging), 15 closed |
+| Time 8 and 12 holdings, 3 runs each, local and cloud | Chahat | Issue 13 closed |
+
+## Week 15 (20 – 26 Jan): final results, deployment, paper
+| Task | Owner | Done when |
+|---|---|---|
+| Code freeze (20 Jan), then one final run on the unseen test seed and gold set | Navneet | Numbers frozen, no retuning |
+| Test entity model once on held-out FiQA; ship it only if it helped on dev | Navneet | Cross-dataset result recorded |
+| Final BTP report and viva slides | Both | Sent to Dr. Bhatia |
+| Paper: data, method, experiments, results, limitations | Navneet | Draft complete |
+| Paper: introduction, related work, system; figures | Chahat | Draft complete |
+| Final deployment, end-to-end test on two machines, demo script, screenshots, video | Chahat | Public link works with demo user |
+| Docstrings, README, OPEN_ITEMS, ADRs, `v1.0` tag | Both | Tag pushed |
+
+## Open issues to close
+| # | Issue | Source | Owner | Week |
+|---|---|---|---|---|
+| 1 | Live thesis agent does not use `json_mode`; `backtest_v2` does, with a different prompt, so the backtest did not test the live path | Code review | Chahat | 12 |
+| 2 | News filter matches only the first word of the company name ("tata", "hdfc"), letting in sister companies | Code review | Chahat | 12 |
+| 3 | Early Warning applies no relevance filter before flagging | Code review | Chahat | 12 |
+| 4 | Cross-listing news bleed-through (NSE vs ADR/NYSE) | OPEN_ITEMS | Chahat | 13 |
+| 5 | 96.88% is triplet accuracy (ranking), not keep/drop accuracy at the 0.5 threshold | Code review | Navneet | 13 |
+| 6 | Weak hard negatives (AdaniGreen, ITC, DLF) | OPEN_ITEMS | Navneet | 13 |
+| 7 | Red-flag threshold 0.5 never tuned | OPEN_ITEMS | Navneet | 13 |
+| 8 | Red-flag detector never checked on live news | OPEN_ITEMS | Navneet | 13 |
+| 9 | Hallucination on sparse or missing data | OPEN_ITEMS | Chahat | 13 |
+| 10 | HOLDS bias; seed-7 run only 50/100 | Report 8.3 | Navneet | 12–14 |
+| 11 | Lookahead effect (ticker and date in prompt) not tested | Report 8.3 | Navneet | 14 |
+| 12 | Parallel vs sequential verdict agreement not verified | ROADMAP | Navneet | 14 |
+| 13 | 12 holdings never timed; 5-minute target unconfirmed | Report 9.4 | Chahat | 14 |
+| 14 | Full analysis does not run on hosted demo | Report 9.2 | Chahat | 12–15 |
+| 15 | Login: no rate limit or password reset; cookie not HttpOnly | Report 7.6 | Chahat | 14 |
+| 16 | `src/db.py` (`save_run`, `load_history`) is never called: wire in or delete | Code | Navneet | 12 |
+| 17 | `requirements.txt` version mismatches; repeat Ollama-down test on Windows | Report 10.2 | Navneet (reqs), Chahat (test) | 12 |
+| 18 | Fine-tuned models private on Hugging Face (blocks reproduction) | README | Navneet | 12 |
+| 19 | README and OPEN_ITEMS out of date (refresh logout, placeholder pages) | Docs | Chahat | 15 |
+| 20 | Report shows "[?]" for three references (FinEntity, Gao et al., Look-Ahead-Bench) | Report | Chahat | 12 |
+
+## Paper target
+FinNLP @ ACL 2027, direct submission by 23 April 2027. Backup: RANLP 2027 (25 March or 25 May 2027).
