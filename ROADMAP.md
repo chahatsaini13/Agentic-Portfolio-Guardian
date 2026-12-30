@@ -3,12 +3,6 @@
 **Duration:** 15 weeks · **Team:** Chahat Saini, Navneet Sah
 **Goal:** deploy the full web app, finish BTP Part 2 and draft the conference paper.
 
-## Overview
-| Weeks | Phase | Status |
-|---|---|---|
-| 1–9 | Core system and evaluation | ✅ Completed |
-| 10–11 | Polish, accounts, hosting | ✅ Completed, except items moved to Week 15 |
-| 12–15 | BTP Part 2: fixes, experiments, deployment, paper (30 Dec – 26 Jan) | ⬜ Planned |
 
 ## Week 1: Setup and foundations
 | Task | Owner |
