@@ -5,13 +5,6 @@
 
 **Legend:** ✅ Done · 🔄 Partly done · ⬜ Left
 
-## Overview
-| Weeks | Phase | Status |
-|---|---|---|
-| 1–9 | Core system and evaluation | ✅ Completed |
-| 10–11 | Polish, accounts, hosting | 🔄 Mostly done |
-| 12–15 | BTP Part 2: fixes, experiments, deployment, paper (30 Dec – 26 Jan) | ⬜ Left |
-
 ## Week 1: Setup and foundations
 **Status: ✅ Completed**
 
@@ -105,7 +98,7 @@
 | 100-case backtest; seed-7 follow-up (50 of 100 run) | Navneet | 🔄 50 of 100 run |
 | Database storage and hosted demo on Render + Neon (analysis still local) | Both | ✅ |
 
-## Week 12 (30 Dec – 5 Jan): fix the base, freeze the evaluation rules
+## Week 12: fix the base, freeze the evaluation rules
 **Status: ⬜ Not started**
 
 | Task | Owner | Done when | Status |
@@ -120,7 +113,7 @@
 
 **Scoring rule:** primary metric is flag (WEAKENING or BROKEN) vs HOLDS against DECLINE/GROWTH, reported with balanced accuracy, macro-F1 and DECLINE recall.
 
-## Week 13 (6 – 12 Jan): data and anti-hallucination
+## Week 13: data and anti-hallucination
 **Status: ⬜ Not started**
 
 | Task | Owner | Done when | Status |
@@ -134,7 +127,7 @@
 | `LLM_PROVIDER=api`, caching, skip LLM when no relevant news, Dockerfile | Chahat | Local and cloud both work | ⬜ |
 | Fix cross-listing bleed-through | Chahat | Issue 4 closed | ⬜ |
 
-## Week 14 (13 – 19 Jan): experiments and staging
+## Week 14: experiments and staging
 **Status: ⬜ Not started**
 
 | Task | Owner | Done when | Status |
@@ -149,7 +142,7 @@
 | Staging deployment, login hardening, verifier status in UI, CI running tests | Chahat | Issues 14 (staging), 15 closed | ⬜ |
 | Time 8 and 12 holdings, 3 runs each, local and cloud | Chahat | Issue 13 closed | ⬜ |
 
-## Week 15 (20 – 26 Jan): final results, deployment, paper
+## Week 15: final results, deployment, paper
 **Status: ⬜ Not started**
 
 | Task | Owner | Done when | Status |
