@@ -57,6 +57,9 @@ def _call_api(prompt, json_mode, temperature, num_predict) -> str:
         body["max_tokens"] = num_predict
     if json_mode:
         body["response_format"] = {"type": "json_object"}
+    # optional, for reasoning models that would otherwise spend max_tokens on thinking
+    if os.environ.get("LLM_REASONING_EFFORT"):
+        body["reasoning_effort"] = os.environ["LLM_REASONING_EFFORT"]
 
     url = os.environ["LLM_API_BASE"].rstrip("/") + "/chat/completions"
     headers = {"Authorization": f"Bearer {os.environ['LLM_API_KEY']}"}
