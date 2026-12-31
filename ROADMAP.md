@@ -103,7 +103,7 @@
 
 | Task | Owner | Done when | Status |
 |---|---|---|---|
-| Fix issues 1–3, 20; one shared news fetch per holding for all three news agents | Chahat | Tests added and passing | 🔄 1–3 and shared fetch done; 20 waits for the final report |
+| Fix issues 1–3; one shared news fetch per holding for all three news agents | Chahat | Tests added and passing | ✅ |
 | Deployment spike: pick host, hosted LLM and news provider | Chahat | One holding analysed end to end in the cloud | ✅ One holding run in Codespaces; production host still open |
 | Daily news logger (title, description, ticker, date), started by 1 Jan | Navneet | Runs daily; terms of the source checked | ⬜ |
 | Get SEntFiN 1.0 and FiQA 2018, check licences, fix splits and FiQA score-to-label mapping | Navneet | Written in the protocol; no headline shared across splits | ⬜ |
@@ -177,7 +177,7 @@
 | 17 | `requirements.txt` version mismatches; repeat Ollama-down test on Windows | Report 10.2 | Navneet (reqs), Chahat (test) | 12 | 🔄 Windows test done; requirements open |
 | 18 | Fine-tuned models private on Hugging Face (blocks reproduction) | README | Navneet | 12 | ⬜ |
 | 19 | README and OPEN_ITEMS out of date (refresh logout, placeholder pages) | Docs | Chahat | 15 | ⬜ |
-| 20 | Report shows "[?]" for three references (FinEntity, Gao et al., Look-Ahead-Bench) | Report | Chahat | 12 | ⬜ Submitted report unchanged; fix in final report |
+| 20 | Report shows "[?]" for three references (FinEntity, Gao et al., Look-Ahead-Bench) | Report | Chahat | 15 | ⬜ Moved from Week 12: submitted report unchanged; fix in final report |
 
 ## Paper target
 FinNLP @ ACL 2027, direct submission by 23 April 2027. Backup: RANLP 2027 (25 March or 25 May 2027).
