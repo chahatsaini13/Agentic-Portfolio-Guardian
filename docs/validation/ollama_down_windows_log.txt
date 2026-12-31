@@ -1,0 +1,1215 @@
+2026-12-31 13:20:48.560134: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-31 13:21:02.971726: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\chaha\AppData\Roaming\Python\Python312\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+This model was created with Sentence Transformers version 5.7.0, but you're using version 5.5.1. Consider updating to the latest version to avoid potential issues.
+[orchestrator] portfolio_health_node: running full analysis ...
+[orchestrator] portfolio_health_node: done.
+[orchestrator] news_fetch_node: fetching news once per holding ...
+[orchestrator] news_fetch_node: done.
+[orchestrator] thesis_node: running investment thesis agent per holding ...
+  [running] TCS.NS ...
+[1/4] Fetching fundamentals for TCS.NS ...
+  [running] INFY.NS ...
+[1/4] Fetching fundamentals for INFY.NS ...
+  [running] HDFCBANK.NS ...
+[1/4] Fetching fundamentals for HDFCBANK.NS ...
+  [running] ICICIBANK.NS ...
+[1/4] Fetching fundamentals for ICICIBANK.NS ...
+[2/4] Fetching news ...
+  fetched 45 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+[2/4] Fetching news ...
+  fetched 48 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+[2/4] Fetching news ...
+  fetched 40 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+[2/4] Fetching news ...
+  fetched 46 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+  [debug] relevance scores for 46 article(s) (threshold=0.5):
+    [drop] 0.4021  Credit card users alert! Check revised fees, rewards and ben
+    [drop] 0.3759  HDFC Bank down 13% YTD, set to snap 12-yr winning run; what 
+    [drop] 0.3667  HDFC Bank merchant soundboxes affected, core banking service
+    [drop] 0.3535  Stocks to buy: Jefferies lists HDFC Bank, Groww among its 10
+    [drop] 0.3427  HDFC Bank Merchant App & Soundbox Services Hit By Technical 
+    [drop] 0.3405  HDFC Bank Merchant Soundboxes Hit by SaaS Glitch, Core Banki
+    [drop] 0.3391  HDFC Bank merchant app glitch: What’s down and what’s workin
+    [drop] 0.3271  Stocks to buy in 2027: HDFC Bank, Nestle, and 4 others with 
+    [drop] 0.3270  UPI alert rules change from January: Why bank customers must
+    [drop] 0.3259  HDFC Bank slips as sellers dominate
+    [drop] 0.3255  HDFC Bank issues clarification on NetBanking, mobile banking
+    [drop] 0.3236  HDFC Bank, TCS, among 10 most attractive stocks to bet on, M
+    [drop] 0.3128  Senior citizen FD rates up to 8.70% after RBI repo hike: Com
+    [drop] 0.3120  HDFC Bank edges higher after management reshuffle, ESOP gran
+    [drop] 0.3117  Personal loan EMI comparison: Borrowing ₹5 lakh for 5 years?
+    [drop] 0.3103  HDFC Bank, Maruti among 10 stocks with fresh ‘buy’ calls off
+    [drop] 0.3045  HDFC Bank raises deposit rates by up to 45 bps, follows SBI,
+    [drop] 0.3021  Senior citizen FD rates: Which banks offer up to 8.75%? Comp
+    [drop] 0.2999  Planning to open a fixed deposit? Compare revised rates for 
+    [drop] 0.2926  From HDFC Bank to Groww: Jefferies bets on these 10 stocks f
+    [drop] 0.2868  HDFC Bank falls, annual streak at risk
+    [drop] 0.2803  SBI, HDFC Bank hike FD rates by up to 35 bps
+    [drop] 0.2778  Sensex sinks 509 points as selling deepens
+    [drop] 0.2713  Emkay’s top stock picks for 2027: HDFC Bank, Adani Ports, 9 
+    [drop] 0.2654  HDFC Bank holds flat after early gains fade
+    [drop] 0.2629  SBI, HDFC Bank hike FD rate on select maturities up to 35 ba
+    [drop] 0.2592  HDFC Bank shares slips as ESG Rating disclosed, stock hovers
+    [drop] 0.2497  7 days left for New Year: Christmas brings 3-day bank closur
+    [drop] 0.2408  Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others tha
+    [drop] 0.2379  HDFC Bank lawsuit: US court picks Dutch fund as lead plainti
+    [drop] 0.2303  Bank holidays this week: SBI, HDFC Bank, ICICI wil be closed
+    [drop] 0.2253  Alleged extra payments to MSRDC: US Court appoints Dutch inv
+    [drop] 0.2245  Sensex down 781 points as Banking, IT stocks slide
+    [drop] 0.2204  Bank holiday today: Are SBI, HDFC branches closed for weeken
+    [drop] 0.2129  Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI br
+    [drop] 0.2072  Bharat Anand, Anshula Kant and Shanti Lal Jain appointed Ind
+    [drop] 0.2034  Day Trading Guide for December 18: Intraday supports, resist
+    [drop] 0.1990  HDFC Bank appoints Anshula Kant, two others as new independe
+    [drop] 0.1961  HDFC Bank shares slip after flat opening
+    [drop] 0.1959  Bank holiday today, 24 December Thursday: SBI, HDFC branches
+    [drop] 0.1955  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.1938  Day Trading Guide for December 15, 2026: Intraday supports, 
+    [drop] 0.1781  Sensex falls over 200 pts; Nifty slips below 25,500 as Chris
+    [drop] 0.1668  Bank holiday today: Are SBI, HDFC branches in Shillong close
+    [drop] 0.1622  Coal India, DLF and AIA Engineering: Inside Parag Parikh Mut
+    [drop] 0.1226  Meet the new CEOs of 2026: From Kunal Shah to John Ternus, 5
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 40 article(s) (threshold=0.5):
+    [drop] 0.3202  How can TCS, Infosys and Wipro perform in 2027? Will AI redu
+    [drop] 0.3187  PQC shift could force enterprise tech budget reshuffle: TCS 
+    [drop] 0.2850  TCS CTO Harrick Vin calls it Indian IT industry's 'year-to-q
+    [drop] 0.2830  TCS, TPG step up data centre bet with fresh ₹850 crore inves
+    [drop] 0.2823  TCS named Asia’s most valuable IT services brand
+    [drop] 0.2506  TCS to build Maharashtra’s rental housing portal for MHADA
+    [drop] 0.2479  Software vendor Tecsys agrees to $897-million private equity
+    [drop] 0.2471  Infosys, TCS, other IT stocks fall up to 2% as H-1B minimum 
+    [drop] 0.2460  Nifty IT falls 2.7% as HCL Tech, Infosys lead sell-off
+    [drop] 0.2443  Why H-1B approvals surged for Infosys and TCS even as regist
+    [drop] 0.2307  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+    [drop] 0.2146  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2139  Don't just AI talk, make it count: Indian IT's AI revenue ne
+    [drop] 0.2095  IT giants Infosys, TCS see over 90% fall in new H-1B registr
+    [drop] 0.2078  Day Trading Guide for December 15, 2026: Intraday supports, 
+    [drop] 0.2024  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.2019  Day Trading Guide for December 18: Intraday supports, resist
+    [drop] 0.2000  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.1933  Approved H-1B visa petitions and denial rates for new hiring
+    [drop] 0.1919  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.1916  H-1B registrations plunge up to 95% at TCS, Infosys amid US 
+    [drop] 0.1859  GIFT City emerges as Gujarat’s third GCC hub employing over 
+    [drop] 0.1807  TCS and Infosys Cut H-1B Registrations Over 90% After $100,0
+    [drop] 0.1670  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.1623  Income tax 2026: From new tax law and HRA relief to TDS and 
+    [drop] 0.1567  Rs 9.2 lakh crore wealth destroyed in 5 years: The dark side
+    [drop] 0.1441  H-1B visa approvals: Amazon, Google, Infosys lead; Microsoft
+    [drop] 0.1413  TCS, HUL, Asian Paints among India's biggest wealth destroye
+    [drop] 0.1384  Nifty’s 2026 winners and losers: Who outperformed and who fe
+    [drop] 0.1381  HDFC Bank, TCS, among 10 most attractive stocks to bet on, M
+    [drop] 0.1331  Rs 1.17 lakh crore wipeout! TCS, Adani Green, among top 10 b
+    [drop] 0.1313  Stocks to watch today: BEL, NHPC, Eicher Motors and more in 
+    [drop] 0.1101  MFs offload ₹7,543 cr of HDFC, buy Mahanadi Coalfields, Reli
+    [drop] 0.1070  TCS leases 4 lakh sq ft office space at Pune's AP4 Tech Park
+    [drop] 0.0791  Preetham Upadhya retains top spot at Chennai round of The Hi
+    [drop] 0.0785  US Employers Need To Spend Rs 50 Lakh To Hire One H1B Employ
+    [drop] 0.0470  Does transferring NRO funds to an NRE account attract TCS?
+    [drop] 0.0286  TCS share in Tata Group's market cap hits 19-year low
+    [drop] -0.0009  TCS and Infosys among 5 stocks with highest dividend yield. 
+    [drop] -0.0824  Video: Bengaluru TCS techie assaulted with stone, iron rod a
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 45 article(s) (threshold=0.5):
+    [drop] 0.4599  Major financial changes from tomorrow, Dec 1: What changes f
+    [drop] 0.4240  UPI alert rules change from January: Why bank customers must
+    [drop] 0.4237  Banks seek to expand cyber insurance as AI risks mount
+    [drop] 0.4200  Bank charges, NPS rules, GST norms and tax deadlines: Key fi
+    [drop] 0.4198  Indian banks seek to enhance cyber insurance coverage as AI 
+    [drop] 0.4069  Senior citizen FD rates up to 8.70% after RBI repo hike: Com
+    [drop] 0.4045  Senior citizen FD rates: Which banks offer up to 8.75%? Comp
+    [drop] 0.3982  Bank lending rates rise after RBI repo rate hike — Check rev
+    [drop] 0.3837  FD interest up to 7.75%: Banks revise rates after RBI repo r
+    [drop] 0.3821  Bank of Baroda, ICICI Bank revise deposit rates following RB
+    [drop] 0.3773  D-Street rebounds with eye on economy’s strength, bank stock
+    [drop] 0.3724  December 2026 financial changes: Higher credit card charges,
+    [drop] 0.3608  Credit card rule changes in December: SBI, ICICI, Axis, HDFC
+    [drop] 0.3575  HDFC Bank, ICICI to stop SMS alerts for payments up to ₹500 
+    [drop] 0.3513  ICICI Bank faces ₹17.16 crore GST demand from West Bengal ta
+    [drop] 0.3415  Bank strike on Dec 3 over IDBI sale: Will SBI, HDFC Bank and
+    [drop] 0.3231  Why 91% of ICICI Bank Card Machines Vanished From RBI Data i
+    [drop] 0.3202  Credit card upgrade leaves event planner poorer by ₹8L
+    [drop] 0.3132  South Indian Bank and Federal Bank raise deposit rates as RB
+    [drop] 0.3087  7 days left for New Year: Christmas brings 3-day bank closur
+    [drop] 0.3008  ICICI Bank to end free insurance, INOX movie benefits on sel
+    [drop] 0.3002  Bank of Baroda, ICICI Bank and Bajaj Finance hike FD rates a
+    [drop] 0.2929  Bank told to pay ₹85,000 for wrongly linking man to ₹41L loa
+    [drop] 0.2915  Mutual funds sold 72% of Nifty stocks but bought 57% of smal
+    [drop] 0.2886  Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI br
+    [drop] 0.2673  Bank holiday today, 9 December Wed: SBI, HDFC, ICICI Bank br
+    [drop] 0.2650  Bank holiday today, 24 December Thursday: SBI, HDFC branches
+    [drop] 0.2631  ICICI Bank among 4 stocks showing White Marubozu Pattern
+    [drop] 0.2586  Bank holiday today: Are SBI, HDFC branches closed today for 
+    [drop] 0.2570  Sensex Today | Stock Market Live: Sensex opens over 100 pts 
+    [drop] 0.2542  MFs offload ₹7,543 cr of HDFC, buy Mahanadi Coalfields, Reli
+    [drop] 0.2537  Bank holiday today: Are SBI, HDFC closed for third day in Ga
+    [drop] 0.2528  Bank holiday today: Are SBI, HDFC, ICICI, Axis, PNB branches
+    [drop] 0.2527  Bank holiday today: Are SBI, HDFC branches closed for weeken
+    [drop] 0.2493  ICICI Bank to withdraw free insurance, INOX movie benefits o
+    [drop] 0.2378  Bank holiday today: Are SBI, HDFC branches in Shillong close
+    [drop] 0.2344  Sensex Stocks To Buy For 2027: SBI, HCLTech And ICICI Bank L
+    [drop] 0.2295  Bombay HC seeks probe update on Rs 1.37 crore fraud from Mum
+    [drop] 0.2289  Stocks to Watch: BSE, E2E networks, ICICI Bank, Shalimar Pai
+    [drop] 0.2211  Bank holiday today: Are SBI, HDFC branches in Panaji closed 
+    [drop] 0.2157  Bank holiday today: Are SBI, HDFC closed in Shillong on Thur
+    [drop] 0.1931  Falling energy prices, reversal in global rate hikes could l
+    [drop] 0.1292  Falling energy prices could limit RBI rate hikes, ICICI Bank
+    [drop] 0.1189  BEL, Eicher among 38 Nifty 500 stocks on 6-yr winning run; P
+    [drop] 0.0172  Why Oil Prices Could Remain Stubbornly High in 2027
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 48 article(s) (threshold=0.5):
+    [KEEP] 0.6257  Don't just AI talk, make it count: Indian IT's AI revenue ne
+    [KEEP] 0.5740  Former Infosys CEO Vishal Sikka warns AI could hurt IT, BPO 
+    [KEEP] 0.5300  How can TCS, Infosys and Wipro perform in 2027? Will AI redu
+    [drop] 0.4083  Trained but unallocated: Infosys employees face prolonged be
+    [drop] 0.3358  IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 20
+    [drop] 0.3320  Infosys to merge three US subsidiaries into recently acquire
+    [drop] 0.2734  Amazon, Google, Infosys get most H-1B visa approvals in FY 2
+    [drop] 0.2676  Infosys, NHAI among top 10 companies named in GST irregulari
+    [drop] 0.2646  India's Infosys tightens return-to-office mandate, raises mi
+    [drop] 0.2616  Infosys, NHAI, gaming firms among 10 named in tax irregulari
+    [drop] 0.2575  Why H-1B approvals surged for Infosys and TCS even as regist
+    [drop] 0.2543  Approved H-1B visa petitions and denial rates for new hiring
+    [drop] 0.2502  Nifty IT falls 2.7% as HCL Tech, Infosys lead sell-off
+    [drop] 0.2492  Top 5 Nifty 50 worst-performing stocks of 2026: What went wr
+    [drop] 0.2434  Infosys salary hike 2027: Employees may get 4-6% increments 
+    [drop] 0.2430  India's Infosys tightens return-to-office mandate, raises mi
+    [drop] 0.2429  Infosys, NHAI among 10 entities named by govt for GST irregu
+    [drop] 0.2424  Infosys tightens return-to-office rules, raises minimum offi
+    [drop] 0.2402  Infosys reorganises healthcare IT business, merges three sub
+    [drop] 0.2396  Stocks to watch: Infosys, Dr Reddy's, Olectra Green, IREDA, 
+    [drop] 0.2375  Infosys tightens hybrid work rules, raises minimum office ho
+    [drop] 0.2311  Infosys employees will have to spend at least 6 hours a day 
+    [drop] 0.2036  Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others tha
+    [drop] 0.2015  IT giants Infosys, TCS see over 90% fall in new H-1B registr
+    [drop] 0.2000  H-1B visa approvals: Amazon, Google, Infosys lead; Microsoft
+    [drop] 0.1958  TCS and Infosys Cut H-1B Registrations Over 90% After $100,0
+    [drop] 0.1935  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+    [drop] 0.1933  Infosys employees remain on bench for months after training,
+    [drop] 0.1902  Infosys raises minimum office hours to six under hybrid work
+    [drop] 0.1897  Infosys tightens hybrid work norms, raises daily office hour
+    [drop] 0.1891  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.1863  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.1812  Infosys raises daily office attendance requirement to six ho
+    [drop] 0.1708  'Doing everything other than increasing salaries': Infosys o
+    [drop] 0.1692  Infosys shares fall over 2%, down for second consecutive ses
+    [drop] 0.1616  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.1586  Amazon, Google, Infosys get most H-1B visa approvals in FY 2
+    [drop] 0.1574  Day Trading Guide for December 18: Intraday supports, resist
+    [drop] 0.1572  H-1B registrations plunge up to 95% at TCS, Infosys amid US 
+    [drop] 0.1530  Day Trading Guide for December 15, 2026: Intraday supports, 
+    [drop] 0.1451  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.1388  Infosys tightens WFH rules: 6 hours required in office for a
+    [drop] 0.1386  US Employers Need To Spend Rs 50 Lakh To Hire One H1B Employ
+    [drop] 0.1333  Infosys tightens hybrid work rules, raises minimum office ho
+    [drop] 0.1232  GST evasion cases against corporates hit 5-year high in FY26
+    [drop] 0.1142  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.0997  New Infosys office attendance rules from January 1, 2027: Em
+    [drop] 0.0794  TCS and Infosys among 5 stocks with highest dividend yield. 
+  kept 3 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [running] TMPV.NS ...
+[1/4] Fetching fundamentals for TMPV.NS ...
+[2/4] Fetching news ...
+  fetched 30 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+  [running] MARUTI.NS ...
+[1/4] Fetching fundamentals for MARUTI.NS ...
+[2/4] Fetching news ...
+  fetched 45 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+  [running] HINDUNILVR.NS ...
+[1/4] Fetching fundamentals for HINDUNILVR.NS ...
+  [running] ITC.NS ...
+[1/4] Fetching fundamentals for ITC.NS ...
+[2/4] Fetching news ...
+  fetched 12 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+[2/4] Fetching news ...
+  fetched 42 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+  [debug] relevance scores for 12 article(s) (threshold=0.5):
+    [drop] 0.2468  Nifty outlook positive; buy on dips as 25,500 support holds
+    [drop] 0.2440  HUL's Priya Nair: AI has improved marketing returns by 10%, 
+    [drop] 0.2335  HUL Reports 10% Higher Marketing Returns As AI Adoption Expa
+    [drop] 0.1742  AI-led shopping to redefine FMCG brand selection, says forme
+    [drop] 0.1656  ITC, Exide Industries, HUL: Jatin Gedia sees upside in these
+    [drop] 0.1616  Knorr borrows the smartphone launch playbook to unveil its P
+    [drop] 0.1328  Sun Pharma surges 5%, hits new high; market cap crosses ₹5 t
+    [drop] 0.1327  TCS, HUL, Asian Paints among India's biggest wealth destroye
+    [drop] 0.1148  Nifty’s 2026 winners and losers: Who outperformed and who fe
+    [drop] 0.1031  Kwality Wall’s India to acquire ‘wellness’ ice-cream brand G
+    [drop] 0.0867  Sensex slides over 650 pts, Nifty below 25,350. 5 factors we
+    [drop] 0.0520  Who is Aarti Gill? Meet OZiva entrepreneur who built ₹1,700 
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 30 article(s) (threshold=0.5):
+    [KEEP] 0.5018  Tata Motors bets on Avinya, new models to capture 20% PV mar
+    [drop] 0.4759  The wheel comes full circle in Singur with JSW’s EV plans
+    [drop] 0.4642  In about turn, Singur landowners line up to sell land for JS
+    [drop] 0.4464  JSW eyes Singur for EV plant 18 years after Tata Motors' Nan
+    [drop] 0.4389  Tata Motors PV open to more Stellantis-like alliances: Shail
+    [drop] 0.4359  Tata Punch EV fails to deliver promised 315km range, consume
+    [drop] 0.4333  Discounts hit ₹3 lakh plus as dealers rush to clear excess i
+    [drop] 0.4273  Tata cars to get dearer by up to ₹35,000, its fifth price hi
+    [drop] 0.4064  Tata Motors PV raises prices of its vehicles by up to ₹35,00
+    [drop] 0.3948  Indian court bars Foxconn's Model A+ electric SUV after Tata
+    [drop] 0.3812  CV retail rises 14% in November; Tata Motors’ electric sales
+    [drop] 0.3766  Tata Motors PV shares fall as Gujarat expansion plans and pr
+    [drop] 0.3595  Mint Explainer | Why Tata is ramping up battle with Chinese 
+    [drop] 0.3577  Discounts now, price hikes later: Carmakers
+    [drop] 0.3131  Tata Motors Passenger Vehicles signs $435 million investment
+    [drop] 0.3125  F&O Strategy: Short Tata Motors PV
+    [drop] 0.3110  MoRTH overhauls bus-body rules; Tata Motors, Ashok Leyland g
+    [drop] 0.3059  Tata Motors to invest ₹4,000 crore in new Sanand manufacturi
+    [drop] 0.2677  Tata Motors is waging a two-front war to protect its SUV des
+    [drop] 0.2630  Tata to build cybersecurity platform as AI threats increase
+    [drop] 0.2590  Tata Motors vs Foxconn: Madras HC blocks Model A SUV's manuf
+    [drop] 0.2578  Ola Electric shares rally 7%, Meesho & Welspun Corp gain as 
+    [drop] 0.2506  Tata Sons said to seek stake sale by group firms in IPO plan
+    [drop] 0.2442  Tata Sons said to seek stake sale by group firms in IPO plan
+    [drop] 0.2002  Ola, Tata Motors, Meesho, 4 others to join NSE F&O list from
+    [drop] 0.1951  Madras High Court Blocks Foxconn Model A+ in Tata Sierra Des
+    [drop] 0.1594  Madras HC restrains Foxconn over alleged Tata Sierra design 
+    [drop] 0.1508  Ola Electric, Himadri Speciality Chemical shares jump up to 
+    [drop] 0.1418  Top 5 Nifty 50 worst-performing stocks of 2026: What went wr
+    [drop] 0.1408  LIVE: Nifty above 25,900, Sensex gains 800 pts; TMPV, Axis B
+  kept 1 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 45 article(s) (threshold=0.5):
+    [drop] 0.4944  Maruti’s strategic charge in SUVs
+    [drop] 0.4037  Maruti overtakes M&M to become India's largest SUV seller in
+    [drop] 0.3919  Maruti gains ground in SUVs, TaMo rides EVs
+    [drop] 0.3611  Discounts now, price hikes later: Carmakers
+    [drop] 0.3576  Maruti Surpasses Mahindra in November SUV sales for the firs
+    [drop] 0.3520  Car Retail Sales Nov 2026 - Maruti, Tata, Mahindra, Hyundai,
+    [drop] 0.3478  Maruti pips Mahindra in SUV sales for the first time in FY27
+    [drop] 0.3088  Auto companies riding high, set to cross new milestones in 2
+    [drop] 0.2945  Stocks to watch: Sun Pharma, BHEL, NTPC Green Energy, Maruti
+    [drop] 0.2867  Hyundai to set up R&D centre in Telangana, India’s second la
+    [drop] 0.2811  Maruti Suzuki’s five cars are among India’s top 5 best-selli
+    [drop] 0.2739  Hyundai Aura, Maruti Ertiga Emerge Top CNG Cars Sold In Nove
+    [drop] 0.2696  Looking to add stocks to your portfolio? Motilal Oswal bets 
+    [drop] 0.2690  Maruti Suzuki shares fall 3% as automaker warns of productio
+    [drop] 0.2682  Stocks to watch: Kwality Walls, Patanjali, Dodla Dairy, HG I
+    [drop] 0.2505  Planning To Buy A Maruti? Prices Go Up By Up To Rs 30,000 Fr
+    [drop] 0.2480  Maruti Suzuki’s FY27 production at risk: Supplier fire may i
+    [drop] 0.2425  Maruti Suzuki announces fifth car price hike since May amid 
+    [drop] 0.2410  Car Prices in India to Rise From January 2027 Across Maruti,
+    [drop] 0.2325  Maruti Suzuki reports 3% rise in total sales to 235,478 unit
+    [drop] 0.2322  Maruti Suzuki flags production disruption after supplier fir
+    [drop] 0.2304  Odisha man's Maruti Suzuki Ertiga declared total loss after 
+    [drop] 0.2281  Maruti Suzuki India To Increase Select Car Prices By Up To ₹
+    [drop] 0.2219  HDFC Bank, Maruti among 10 stocks with fresh ‘buy’ calls off
+    [drop] 0.2183  Stocks to Watch for December 16: Maruti Suzuki, Groww, Grasi
+    [drop] 0.2174  Maruti Suzuki shares dip as fire incident may hurt productio
+    [drop] 0.2154  Maruti Suzuki shares fall over 3% as supplier fire threatens
+    [drop] 0.2056  Maruti Suzuki sees production impact of up to 35,000 units i
+    [drop] 0.1912  Maruti Suzuki India to raise prices by up to 30,000 rupees f
+    [drop] 0.1873  Maruti Suzuki flags potential production disruption after fi
+    [drop] 0.1686  Maruti Suzuki cars to get costlier: Fifth price hike in 8 mo
+    [drop] 0.1684  Maruti Suzuki hikes prices up to ₹30,000 effective January 2
+    [drop] 0.1660  Maruti Suzuki flags potential production disruption after fi
+    [drop] 0.1541  Stocks to watch: Maruti, Bajaj Healthcare, Juniper Hotels & 
+    [drop] 0.1530  Yamuna Nagar man purchases car from seller, who refused to c
+    [drop] 0.1297  Maruti Suzuki flags production hit at Haryana plants after f
+    [drop] 0.1276  Sensex, Nifty slip as Tech Mahindra drags
+    [drop] 0.1254  Mangaluru brothers race shared Maruti Alto to six podium fin
+    [drop] 0.0904  74-year-old faced court warrant after dealer sold his exchan
+    [drop] 0.0861  He handed over his Maruti 800, but the dealer never transfer
+    [drop] 0.0753  Man hangs out of moving car with both doors open; viral vide
+    [drop] 0.0474  Dowry items seized from home of Delhi cop who called off wed
+    [drop] 0.0456  Four drown as car plunges into canal in Patan
+    [drop] -0.0266  Retired nursing officer dies in accident
+    [drop] -0.0566  Ballari court sentences man to rigorous life imprisonment fo
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 42 article(s) (threshold=0.5):
+    [drop] 0.3292  ITC focuses on wider consumption ocassions, doubles down on 
+    [drop] 0.3269  Harbor Freight, 12/26-27, 30% off items $10 and under, ITC s
+    [drop] 0.3099  Will businesses risk losing ITC over RCM lapses from Jan 202
+    [drop] 0.2971  ITC's Dark Fantasy looks beyond metros to fuel growth, as pr
+    [drop] 0.2907  ITC targets a bigger plate for Fresh Food with multichannel 
+    [drop] 0.2893  ITC takes Dark Fantasy beyond metros, taps quick commerce fo
+    [drop] 0.2812  ITC, Exide Industries, HUL: Jatin Gedia sees upside in these
+    [drop] 0.2576  GSTAT allows ITC to Bharti Airtel for goods and services use
+    [drop] 0.2399  Axis Bank, ITC among 3 stocks with bullish chart set-up, say
+    [drop] 0.2281  CCI clears ITC Infotech's acquisition of Happiest Minds, mer
+    [drop] 0.2272  Free meals, hotel stays and shopping discounts: Do sharehold
+    [drop] 0.2270  Buzzing stocks: BSE, Happiest Minds, SpiceJet, KPI Green, Sh
+    [drop] 0.2209  ITC among 4 stocks closed above VWAP. Do you own any?
+    [drop] 0.2118  Sensex today | Stock Market Live Updates: Stock to buy today
+    [drop] 0.2054  Twitter India to get unutilised ITC refunds for providing ma
+    [drop] 0.2031  FREE gift, Harbor Freight, 12/28 - 31, ITC any purchase, non
+    [drop] 0.2013  ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two
+    [drop] 0.1994  Harbor Freight January Parking Lot Sale, 50% off Hardy nitri
+    [drop] 0.1987  CTC Global’s ACCC® Conductor Selected for ITC Midcontinent’s
+    [drop] 0.1952  BAT exits ITC Hotels with Rs 2,367 crore stake sale
+    [drop] 0.1869  Happiest Minds shares jump 13% as CCI clears ITC Infotech me
+    [drop] 0.1784  ITC Hotels’ sees epic growth of its EPIQ Collection
+    [drop] 0.1779  Free bucket weekend at Harbor freight with any purchase Dece
+    [drop] 0.1775  ITC in advanced talks to acquire Vahdam for ₹1,200 crore: He
+    [drop] 0.1735  Supreme Court Rejects Apple's Final Appeal Over Apple Watch 
+    [drop] 0.1574  British American Tobacco exits ITC Hotels, offloads 6.3% sta
+    [drop] 0.1496  Happiest Minds shares jump 13%. What’s sparking the rally?
+    [drop] 0.1487  Top 5 Nifty 50 worst-performing stocks of 2026: What went wr
+    [drop] 0.1471  Nifty’s 2026 winners and losers: Who outperformed and who fe
+    [drop] 0.1370  Hotel shares extend rally; Indian Hotels, ITC, EIH, Chalet s
+    [drop] 0.1365  三星部分Galaxy S25智能手机可能面临对美出口禁令，因涉嫌专利侵权
+    [drop] 0.1150  gstinapi 1.1.2
+    [drop] 0.1150  ITC Requests Public Input on IP Rights, Other Factors for Se
+    [drop] 0.1122  Samsung Galaxy S25 Series Faces Potential U.S. Sales Ban Ove
+    [drop] 0.1121  ITC Hotels marks 50 years, targets 250-plus hotels, 22,000 k
+    [drop] 0.1048  Rule 36 Hits an 18-Year Low at the Federal Circuit
+    [drop] 0.0938  Ahmedabad and Gandhinagar set for 5 new 5-star hotel project
+    [drop] 0.0803  Apple Watch blood oxygen workaround will remain after Suprem
+    [drop] 0.0788  Guest Post: Rethinking the ITC’s Constitutionality Under Sec
+    [drop] 0.0687  Celebrating five decades of Indian hospitality
+    [drop] 0.0501  Is the ITC Constitutional After Jarkesy? NJOY’s Challenge to
+    [drop] 0.0033  奔驰、Momenta和LUMO合作推出豪华自动驾驶礼宾车服务
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.2:latest) ...
+  [error] TCS.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F5643E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] INFY.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99ED20>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] HDFCBANK.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99D760>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] ICICIBANK.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99D160>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] TMPV.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F62B3E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] MARUTI.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F629F40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] HINDUNILVR.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99F2F0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [error] ITC.NS: could not reach Ollama - HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F62ACF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+[orchestrator] thesis_node: done.
+[orchestrator] market_intelligence_node: running market intelligence agent per holding ...
+  [running] TCS.NS ...
+  [2/5] Using news for Tata Consultancy Services Limited ...
+  [3/5] Filtering for relevance to Tata Consultancy Services Limited ...
+  [running] INFY.NS ...
+  [2/5] Using news for Infosys Limited ...
+  [3/5] Filtering for relevance to Infosys Limited ...
+  [running] HDFCBANK.NS ...
+  [2/5] Using news for HDFC Bank Limited ...
+  [3/5] Filtering for relevance to HDFC Bank Limited ...
+  [running] ICICIBANK.NS ...
+  [2/5] Using news for ICICI Bank Limited ...
+  [3/5] Filtering for relevance to ICICI Bank Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6758  HDFC Bank falls, annual streak at risk
+    [KEEP] 0.6143  HDFC Bank lawsuit: US court picks Dutch fund as lead plainti
+    [KEEP] 0.5565  Alleged extra payments to MSRDC: US Court appoints Dutch inv
+    [KEEP] 0.3136  Sensex sinks 509 points as selling deepens
+    [drop] 0.1915  Day Trading Guide for December 30: Intraday supports, resist
+  [4/5] Tagging sentiment on 4 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.5901  Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI br
+    [KEEP] 0.5843  Why 91% of ICICI Bank Card Machines Vanished From RBI Data i
+    [KEEP] 0.4946  7 days left for New Year: Christmas brings 3-day bank closur
+    [drop] 0.2887  BEL, Eicher among 38 Nifty 500 stocks on 6-yr winning run; P
+    [drop] 0.2795  Sensex Today | Stock Market Live: Sensex opens over 100 pts 
+  [4/5] Tagging sentiment on 3 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6083  Infosys salary hike 2027: Employees may get 4-6% increments 
+    [KEEP] 0.3628  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [KEEP] 0.3012  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2355  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.0895  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+  [4/5] Tagging sentiment on 3 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [drop] 0.2104  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2100  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+    [drop] 0.2088  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.2083  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.1398  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [4/5] Tagging sentiment on 0 article(s) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F5CF7D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] TMPV.NS ...
+  [2/5] Using news for Tata Motors Passenger Vehicles Limited ...
+  [3/5] Filtering for relevance to Tata Motors Passenger Vehicles Limited ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F5CEA80>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] MARUTI.NS ...
+  [2/5] Using news for Maruti Suzuki India Limited ...
+  [3/5] Filtering for relevance to Maruti Suzuki India Limited ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F565610>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] HINDUNILVR.NS ...
+  [2/5] Using news for Hindustan Unilever Limited ...
+  [3/5] Filtering for relevance to Hindustan Unilever Limited ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F5CDEB0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] ITC.NS ...
+  [2/5] Using news for ITC Limited ...
+  [3/5] Filtering for relevance to ITC Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.5578  Mint Explainer | Why Tata is ramping up battle with Chinese 
+    [KEEP] 0.5491  In about turn, Singur landowners line up to sell land for JS
+    [KEEP] 0.3530  Ola, Tata Motors, Meesho, 4 others to join NSE F&O list from
+    [drop] 0.2826  Ola Electric, Himadri Speciality Chemical shares jump up to 
+    [drop] 0.1938  Ola Electric shares rally 7%, Meesho & Welspun Corp gain as 
+  [4/5] Tagging sentiment on 3 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6501  Maruti’s strategic charge in SUVs
+    [KEEP] 0.5929  Auto companies riding high, set to cross new milestones in 2
+    [KEEP] 0.5912  Maruti Suzuki sees production impact of up to 35,000 units i
+    [KEEP] 0.4979  Hyundai Aura, Maruti Ertiga Emerge Top CNG Cars Sold In Nove
+    [KEEP] 0.4185  Yamuna Nagar man purchases car from seller, who refused to c
+  [4/5] Tagging sentiment on 5 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.3910  HUL Reports 10% Higher Marketing Returns As AI Adoption Expa
+    [KEEP] 0.3269  ITC, Exide Industries, HUL: Jatin Gedia sees upside in these
+    [KEEP] 0.3145  TCS, HUL, Asian Paints among India's biggest wealth destroye
+    [drop] 0.1543  Sensex slides over 650 pts, Nifty below 25,350. 5 factors we
+    [drop] 0.0952  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [4/5] Tagging sentiment on 3 article(s) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.4439  FREE gift, Harbor Freight, 12/28 - 31, ITC any purchase, non
+    [KEEP] 0.3982  Twitter India to get unutilised ITC refunds for providing ma
+    [KEEP] 0.3952  Will businesses risk losing ITC over RCM lapses from Jan 202
+    [drop] 0.2061  gstinapi 1.1.2
+    [drop] 0.1305  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [4/5] Tagging sentiment on 3 article(s) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [5/5] Summarizing via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412555250>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412555AF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412556930>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412555D30>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+[orchestrator] market_intelligence_node: done.
+[orchestrator] early_warning_node: running early warning agent per holding ...
+  [running] TCS.NS ...
+  [2/4] Filtering news for relevance to Tata Consultancy Services Limited ...
+  [running] INFY.NS ...
+  [2/4] Filtering news for relevance to Infosys Limited ...
+  [running] HDFCBANK.NS ...
+  [2/4] Filtering news for relevance to HDFC Bank Limited ...
+  [running] ICICIBANK.NS ...
+  [2/4] Filtering news for relevance to ICICI Bank Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6758  HDFC Bank falls, annual streak at risk
+    [KEEP] 0.6143  HDFC Bank lawsuit: US court picks Dutch fund as lead plainti
+    [KEEP] 0.5565  Alleged extra payments to MSRDC: US Court appoints Dutch inv
+    [KEEP] 0.3136  Sensex sinks 509 points as selling deepens
+    [drop] 0.1915  Day Trading Guide for December 30: Intraday supports, resist
+  [3/4] Running red-flag detection on 4 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.5901  Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI br
+    [KEEP] 0.5843  Why 91% of ICICI Bank Card Machines Vanished From RBI Data i
+    [KEEP] 0.4946  7 days left for New Year: Christmas brings 3-day bank closur
+    [drop] 0.2887  BEL, Eicher among 38 Nifty 500 stocks on 6-yr winning run; P
+    [drop] 0.2795  Sensex Today | Stock Market Live: Sensex opens over 100 pts 
+  [3/4] Running red-flag detection on 3 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [drop] 0.2104  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2100  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+    [drop] 0.2088  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.2083  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.1398  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [3/4] Running red-flag detection on 0 article(s) ...
+        0 article(s) flagged.
+  [running] TMPV.NS ...
+  [2/4] Filtering news for relevance to Tata Motors Passenger Vehicles Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6083  Infosys salary hike 2027: Employees may get 4-6% increments 
+    [KEEP] 0.3628  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [KEEP] 0.3012  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2355  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.0895  H-1B visa year-ender 2026: How Trump's immigration overhaul 
+  [3/4] Running red-flag detection on 3 article(s) ...
+        3 article(s) flagged.
+  [4/4] Scoring severity for flag 1/3 via Ollama (llama3.2:latest) ...
+        1 article(s) flagged.
+  [4/4] Scoring severity for flag 1/1 via Ollama (llama3.2:latest) ...
+        1 article(s) flagged.
+  [4/4] Scoring severity for flag 1/1 via Ollama (llama3.2:latest) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.5578  Mint Explainer | Why Tata is ramping up battle with Chinese 
+    [KEEP] 0.5491  In about turn, Singur landowners line up to sell land for JS
+    [KEEP] 0.3530  Ola, Tata Motors, Meesho, 4 others to join NSE F&O list from
+    [drop] 0.2826  Ola Electric, Himadri Speciality Chemical shares jump up to 
+    [drop] 0.1938  Ola Electric shares rally 7%, Meesho & Welspun Corp gain as 
+  [3/4] Running red-flag detection on 3 article(s) ...
+        0 article(s) flagged.
+  [running] MARUTI.NS ...
+  [2/4] Filtering news for relevance to Maruti Suzuki India Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.6501  Maruti’s strategic charge in SUVs
+    [KEEP] 0.5929  Auto companies riding high, set to cross new milestones in 2
+    [KEEP] 0.5912  Maruti Suzuki sees production impact of up to 35,000 units i
+    [KEEP] 0.4979  Hyundai Aura, Maruti Ertiga Emerge Top CNG Cars Sold In Nove
+    [KEEP] 0.4185  Yamuna Nagar man purchases car from seller, who refused to c
+  [3/4] Running red-flag detection on 5 article(s) ...
+        1 article(s) flagged.
+  [4/4] Scoring severity for flag 1/1 via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412557B00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [4/4] Scoring severity for flag 2/3 via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A4125568A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] HINDUNILVR.NS ...
+  [2/4] Filtering news for relevance to Hindustan Unilever Limited ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412555A00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [running] ITC.NS ...
+  [2/4] Filtering news for relevance to ITC Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.3910  HUL Reports 10% Higher Marketing Returns As AI Adoption Expa
+    [KEEP] 0.3269  ITC, Exide Industries, HUL: Jatin Gedia sees upside in these
+    [KEEP] 0.3145  TCS, HUL, Asian Paints among India's biggest wealth destroye
+    [drop] 0.1543  Sensex slides over 650 pts, Nifty below 25,350. 5 factors we
+    [drop] 0.0952  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [3/4] Running red-flag detection on 3 article(s) ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [KEEP] 0.4439  FREE gift, Harbor Freight, 12/28 - 31, ITC any purchase, non
+    [KEEP] 0.3982  Twitter India to get unutilised ITC refunds for providing ma
+    [KEEP] 0.3952  Will businesses risk losing ITC over RCM lapses from Jan 202
+    [drop] 0.2061  gstinapi 1.1.2
+    [drop] 0.1305  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [3/4] Running red-flag detection on 3 article(s) ...
+        0 article(s) flagged.
+        1 article(s) flagged.
+  [4/4] Scoring severity for flag 1/1 via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412556450>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F629400>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [4/4] Scoring severity for flag 3/3 via Ollama (llama3.2:latest) ...
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A412557800>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  [warn] could not reach Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A4125564E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+[orchestrator] early_warning_node: done.
+[orchestrator] merge_node: combining all agent outputs ...
+[orchestrator] merge_node: done.
+
+============================================================
+ORCHESTRATOR RESULT
+============================================================
+portfolio_health_result: present
+per_holding_results tickers: ['TCS.NS', 'INFY.NS', 'HDFCBANK.NS', 'ICICIBANK.NS', 'TMPV.NS', 'MARUTI.NS', 'HINDUNILVR.NS', 'ITC.NS']
+errors: 8
+  - [thesis_node] TCS.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F5643E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] INFY.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99ED20>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] HDFCBANK.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99D760>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] ICICIBANK.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99D160>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] TMPV.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F62B3E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] MARUTI.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F629F40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] HINDUNILVR.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F99F2F0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+  - [thesis_node] ITC.NS: ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A40F62ACF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+
+Final merged output:
+{
+  "portfolio_health": {
+    "sector_weights": {
+      "IT": 0.3,
+      "Banking": 0.35,
+      "Auto": 0.18,
+      "FMCG": 0.17
+    },
+    "asset_class_allocation": {
+      "Equity": 1.0
+    },
+    "industry_allocation": {
+      "Information Technology Services": 0.3,
+      "Banks - Regional": 0.35,
+      "Auto Manufacturers": 0.18,
+      "Household & Personal Products": 0.09,
+      "Tobacco": 0.08
+    },
+    "market_cap_allocation": {
+      "Large Cap": 1.0
+    },
+    "thematic_overlap": {},
+    "hhi_score": 0.2738,
+    "largest_holding": {
+      "ticker": "HDFCBANK.NS",
+      "weight": 0.2
+    },
+    "largest_sector": {
+      "sector": "Banking",
+      "weight": 0.35
+    },
+    "diversification_metrics": {
+      "effective_number_of_holdings": 7.13,
+      "effective_number_of_sectors": 3.65,
+      "holding_concentration_score": 0.1402,
+      "diversification_score": 89.16
+    },
+    "exposure_alerts": [
+      {
+        "type": "single_stock",
+        "ticker": "TCS.NS",
+        "weight": 0.18,
+        "limit": 0.15
+      },
+      {
+        "type": "single_stock",
+        "ticker": "HDFCBANK.NS",
+        "weight": 0.2,
+        "limit": 0.15
+      },
+      {
+        "type": "sector",
+        "sector": "Banking",
+        "weight": 0.35,
+        "limit": 0.3
+      }
+    ],
+    "liquidity_flags": [],
+    "position_size_flags": [
+      {
+        "ticker": "TCS.NS",
+        "weight": 0.18,
+        "issue": "position_too_large"
+      },
+      {
+        "ticker": "HDFCBANK.NS",
+        "weight": 0.2,
+        "issue": "position_too_large"
+      }
+    ],
+    "risk_metrics": {
+      "volatility_annualized": 0.1735,
+      "beta_vs_benchmark": 1.0056,
+      "standard_deviation_daily": 0.0109,
+      "max_drawdown": -0.2504,
+      "value_at_risk_95": -0.0169,
+      "conditional_var_95": -0.0213,
+      "downside_deviation": 0.1213,
+      "risk_contribution_by_holding": {
+        "HDFCBANK.NS": 0.2039,
+        "HINDUNILVR.NS": 0.0681,
+        "ICICIBANK.NS": 0.1199,
+        "INFY.NS": 0.1455,
+        "ITC.NS": 0.0505,
+        "MARUTI.NS": 0.0658,
+        "TCS.NS": 0.229,
+        "TMPV.NS": 0.1174
+      }
+    },
+    "performance_metrics": {
+      "cumulative_return": -0.1311,
+      "cagr": -0.1341,
+      "annualized_return": -0.129,
+      "sharpe_ratio": -1.1471,
+      "sortino_ratio": -1.6399,
+      "treynor_ratio": -0.1979,
+      "alpha_vs_benchmark": -0.1033,
+      "information_ratio": -1.1866,
+      "benchmark_annualized_return": -0.0252,
+      "excess_return_vs_benchmark": -0.1038
+    },
+    "correlation_matrix": {
+      "HDFCBANK.NS": {
+        "HDFCBANK.NS": 1.0,
+        "HINDUNILVR.NS": 0.389,
+        "ICICIBANK.NS": 0.5461,
+        "INFY.NS": 0.2384,
+        "ITC.NS": 0.2942,
+        "MARUTI.NS": 0.4131,
+        "TCS.NS": 0.2117,
+        "TMPV.NS": 0.4096
+      },
+      "HINDUNILVR.NS": {
+        "HDFCBANK.NS": 0.389,
+        "HINDUNILVR.NS": 1.0,
+        "ICICIBANK.NS": 0.3389,
+        "INFY.NS": 0.1737,
+        "ITC.NS": 0.428,
+        "MARUTI.NS": 0.3549,
+        "TCS.NS": 0.1674,
+        "TMPV.NS": 0.3434
+      },
+      "ICICIBANK.NS": {
+        "HDFCBANK.NS": 0.5461,
+        "HINDUNILVR.NS": 0.3389,
+        "ICICIBANK.NS": 1.0,
+        "INFY.NS": 0.0951,
+        "ITC.NS": 0.2387,
+        "MARUTI.NS": 0.4012,
+        "TCS.NS": 0.1332,
+        "TMPV.NS": 0.3737
+      },
+      "INFY.NS": {
+        "HDFCBANK.NS": 0.2384,
+        "HINDUNILVR.NS": 0.1737,
+        "ICICIBANK.NS": 0.0951,
+        "INFY.NS": 1.0,
+        "ITC.NS": 0.12,
+        "MARUTI.NS": 0.0142,
+        "TCS.NS": 0.7808,
+        "TMPV.NS": 0.1429
+      },
+      "ITC.NS": {
+        "HDFCBANK.NS": 0.2942,
+        "HINDUNILVR.NS": 0.428,
+        "ICICIBANK.NS": 0.2387,
+        "INFY.NS": 0.12,
+        "ITC.NS": 1.0,
+        "MARUTI.NS": 0.2598,
+        "TCS.NS": 0.1829,
+        "TMPV.NS": 0.2164
+      },
+      "MARUTI.NS": {
+        "HDFCBANK.NS": 0.4131,
+        "HINDUNILVR.NS": 0.3549,
+        "ICICIBANK.NS": 0.4012,
+        "INFY.NS": 0.0142,
+        "ITC.NS": 0.2598,
+        "MARUTI.NS": 1.0,
+        "TCS.NS": 0.1213,
+        "TMPV.NS": 0.5527
+      },
+      "TCS.NS": {
+        "HDFCBANK.NS": 0.2117,
+        "HINDUNILVR.NS": 0.1674,
+        "ICICIBANK.NS": 0.1332,
+        "INFY.NS": 0.7808,
+        "ITC.NS": 0.1829,
+        "MARUTI.NS": 0.1213,
+        "TCS.NS": 1.0,
+        "TMPV.NS": 0.1918
+      },
+      "TMPV.NS": {
+        "HDFCBANK.NS": 0.4096,
+        "HINDUNILVR.NS": 0.3434,
+        "ICICIBANK.NS": 0.3737,
+        "INFY.NS": 0.1429,
+        "ITC.NS": 0.2164,
+        "MARUTI.NS": 0.5527,
+        "TCS.NS": 0.1918,
+        "TMPV.NS": 1.0
+      }
+    },
+    "covariance_matrix": {
+      "HDFCBANK.NS": {
+        "HDFCBANK.NS": 0.059668,
+        "HINDUNILVR.NS": 0.022596,
+        "ICICIBANK.NS": 0.030501,
+        "INFY.NS": 0.019213,
+        "ITC.NS": 0.017277,
+        "MARUTI.NS": 0.026683,
+        "TCS.NS": 0.016568,
+        "TMPV.NS": 0.033322
+      },
+      "HINDUNILVR.NS": {
+        "HDFCBANK.NS": 0.022596,
+        "HINDUNILVR.NS": 0.056546,
+        "ICICIBANK.NS": 0.018424,
+        "INFY.NS": 0.01363,
+        "ITC.NS": 0.024467,
+        "MARUTI.NS": 0.022315,
+        "TCS.NS": 0.012752,
+        "TMPV.NS": 0.027193
+      },
+      "ICICIBANK.NS": {
+        "HDFCBANK.NS": 0.030501,
+        "HINDUNILVR.NS": 0.018424,
+        "ICICIBANK.NS": 0.052274,
+        "INFY.NS": 0.007174,
+        "ITC.NS": 0.013119,
+        "MARUTI.NS": 0.024258,
+        "TCS.NS": 0.009757,
+        "TMPV.NS": 0.028457
+      },
+      "INFY.NS": {
+        "HDFCBANK.NS": 0.019213,
+        "HINDUNILVR.NS": 0.01363,
+        "ICICIBANK.NS": 0.007174,
+        "INFY.NS": 0.108826,
+        "ITC.NS": 0.009514,
+        "MARUTI.NS": 0.001235,
+        "TCS.NS": 0.082511,
+        "TMPV.NS": 0.015694
+      },
+      "ITC.NS": {
+        "HDFCBANK.NS": 0.017277,
+        "HINDUNILVR.NS": 0.024467,
+        "ICICIBANK.NS": 0.013119,
+        "INFY.NS": 0.009514,
+        "ITC.NS": 0.05779,
+        "MARUTI.NS": 0.016515,
+        "TCS.NS": 0.014088,
+        "TMPV.NS": 0.017327
+      },
+      "MARUTI.NS": {
+        "HDFCBANK.NS": 0.026683,
+        "HINDUNILVR.NS": 0.022315,
+        "ICICIBANK.NS": 0.024258,
+        "INFY.NS": 0.001235,
+        "ITC.NS": 0.016515,
+        "MARUTI.NS": 0.069932,
+        "TCS.NS": 0.010273,
+        "TMPV.NS": 0.048677
+      },
+      "TCS.NS": {
+        "HDFCBANK.NS": 0.016568,
+        "HINDUNILVR.NS": 0.012752,
+        "ICICIBANK.NS": 0.009757,
+        "INFY.NS": 0.082511,
+        "ITC.NS": 0.014088,
+        "MARUTI.NS": 0.010273,
+        "TCS.NS": 0.102613,
+        "TMPV.NS": 0.020462
+      },
+      "TMPV.NS": {
+        "HDFCBANK.NS": 0.033322,
+        "HINDUNILVR.NS": 0.027193,
+        "ICICIBANK.NS": 0.028457,
+        "INFY.NS": 0.015694,
+        "ITC.NS": 0.017327,
+        "MARUTI.NS": 0.048677,
+        "TCS.NS": 0.020462,
+        "TMPV.NS": 0.110909
+      }
+    },
+    "min_variance_portfolio": {
+      "weights": {
+        "HDFCBANK.NS": 0.0548,
+        "HINDUNILVR.NS": 0.1455,
+        "ICICIBANK.NS": 0.2505,
+        "INFY.NS": 0.1337,
+        "ITC.NS": 0.228,
+        "MARUTI.NS": 0.1453,
+        "TCS.NS": 0.0421,
+        "TMPV.NS": 0.0
+      },
+      "expected_annual_return": -0.0883,
+      "expected_annual_volatility": 0.159,
+      "converged": true
+    },
+    "max_sharpe_portfolio": {
+      "weights": {
+        "HDFCBANK.NS": 0.0,
+        "HINDUNILVR.NS": 0.0,
+        "ICICIBANK.NS": 1.0,
+        "INFY.NS": 0.0,
+        "ITC.NS": 0.0,
+        "MARUTI.NS": 0.0,
+        "TCS.NS": 0.0,
+        "TMPV.NS": 0.0
+      },
+      "expected_annual_return": 0.231,
+      "expected_annual_volatility": 0.2286,
+      "converged": true,
+      "expected_sharpe_ratio": 0.7043
+    },
+    "rebalancing_recommendations": [],
+    "rebalancing_cost_estimate": null,
+    "portfolio_health_score": 79.3
+  },
+  "per_holding": [
+    {
+      "ticker": "TCS.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "neutral",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [],
+      "redflag_alerts": []
+    },
+    {
+      "ticker": "INFY.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "neutral",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "Infosys salary hike 2027: Employees may get 4-6% increments and nine months' arrears with January salary",
+          "description": "Infosys may offer 4-6% average salary hikes across job levels for FY27, with nine months' arrears expected alongside January 2027 salaries. Here's who may qualify and how much employees could receive.",
+          "source": "Livemint",
+          "published_at": "2026-12-28T10:40:43Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "TCS, Infosys H-1B registrations plunge over 90% despite rise in US visa approvals in FY26",
+          "description": "TCS and Infosys have sharply reduced their H-1B visa registrations for FY27, with declines of 95 per cent and 91 per cent, respectively, despite securing higher initial-employment approvals in FY26. The pullback reflects rising immigration costs, policy uncer\u2026",
+          "source": "The Times of India",
+          "published_at": "2026-12-30T02:36:19Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "TCS and Infosys see sharpest drop in H-1B visa registrations amid US curbs: 2026 vs 2027 numbers compared",
+          "description": "TCS and Infosys cut FY27 H-1B registrations by 95% and 91%, respectively, amid changing US immigration rules. The filings came before a court blocked the proposed $100,000 fee on petitions; employers had registered while the fee was still in force, under tigh\u2026",
+          "source": "The Times of India",
+          "published_at": "2026-12-28T14:01:20Z",
+          "sentiment": "negative"
+        }
+      ],
+      "redflag_alerts": [
+        {
+          "ticker": "INFY.NS",
+          "flag_type": null,
+          "headline": "TCS and Infosys see sharpest drop in H-1B visa registrations amid US curbs: 2026 vs 2027 numbers compared",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "embedding_only"
+        }
+      ]
+    },
+    {
+      "ticker": "HDFCBANK.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "neutral",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "HDFC Bank falls, annual streak at risk",
+          "description": "The stock opened higher at \u20b9861.40 and touched \u20b9862.80 before slipping to a low of \u20b9850.60. About 93.72 lakh shares worth \u20b9803.49 crore had been traded",
+          "source": "BusinessLine",
+          "published_at": "2026-12-29T06:56:21Z",
+          "sentiment": "negative"
+        },
+        {
+          "title": "HDFC Bank lawsuit: US court picks Dutch fund as lead plaintiff over alleged MSRDC payments- What is the case?",
+          "description": "HDFC Bank and CEO Sashidhar Jagdishan face a US investor lawsuit over alleged  \u20b945 crore payments to MSRDC. Here's what the court has decided.",
+          "source": "Livemint",
+          "published_at": "2026-12-29T14:47:28Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Alleged extra payments to MSRDC: US Court appoints Dutch investment firm as the lead plaintiff in lawsuit against HDFC Bank",
+          "description": "US court names Dutch lead plaintiff in HDFC Bank securities suit over alleged disguising of extra MSRDC deposits as marketing expenses.",
+          "source": "BusinessLine",
+          "published_at": "2026-12-29T15:48:59Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Sensex sinks 509 points as selling deepens",
+          "description": "Selling in Reliance and HDFC Bank weighs on benchmarks; rupee weakens to 93.70 as crude rises and gold, silver advance on MCX",
+          "source": "BusinessLine",
+          "published_at": "2026-12-29T07:36:02Z",
+          "sentiment": "negative"
+        }
+      ],
+      "redflag_alerts": [
+        {
+          "ticker": "HDFCBANK.NS",
+          "flag_type": null,
+          "headline": "HDFC Bank falls, annual streak at risk",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "embedding_only"
+        },
+        {
+          "ticker": "HDFCBANK.NS",
+          "flag_type": "litigation",
+          "headline": "HDFC Bank lawsuit: US court picks Dutch fund as lead plaintiff over alleged MSRDC payments- What is the case?",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "both"
+        },
+        {
+          "ticker": "HDFCBANK.NS",
+          "flag_type": "litigation",
+          "headline": "Alleged extra payments to MSRDC: US Court appoints Dutch investment firm as the lead plaintiff in lawsuit against HDFC Bank",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "both"
+        }
+      ]
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "negative",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI branches shut across India; check when banks will reopen",
+          "description": "Banks across India, including SBI, HDFC Bank and ICICI Bank, will remain closed on 25 December for Christmas. The holiday will be followed by the fourth Saturday and Sunday, with branches scheduled to reopen on 28 December.",
+          "source": "Livemint",
+          "published_at": "2026-12-24T12:57:02Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Why 91% of ICICI Bank Card Machines Vanished From RBI Data in June 2026",
+          "description": "ICICI Bank's reported card machines fell from 17.3 lakh to 1.64 lakh in June 2026. An IndiaBanks.org analysis shows why steep RBI data drops often stem from reporting shifts.\nThe post Why 91% of ICICI Bank Card Machines Vanished From RBI Data in June 2026 app\u2026",
+          "source": "Trak.in",
+          "published_at": "2026-12-30T00:54:12Z",
+          "sentiment": "negative"
+        },
+        {
+          "title": "7 days left for New Year: Christmas brings 3-day bank closure; 2 more holidays in select states next week in December",
+          "description": "Bank holiday today: With the New Year approaching, SBI, HDFC Bank, ICICI Bank and other banks across India will remain closed for three days from 25 December due to Christmas and the weekend. Banks will also observe two more state-specific holidays next week \u2026",
+          "source": "Livemint",
+          "published_at": "2026-12-25T01:53:11Z",
+          "sentiment": "negative"
+        }
+      ],
+      "redflag_alerts": [
+        {
+          "ticker": "ICICIBANK.NS",
+          "flag_type": null,
+          "headline": "Bank holiday tomorrow, 25 December: SBI, HDFC Bank, ICICI branches shut across India; check when banks will reopen",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "embedding_only"
+        }
+      ]
+    },
+    {
+      "ticker": "TMPV.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "neutral",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "Mint Explainer | Why Tata is ramping up battle with Chinese carmakers globally",
+          "description": "Tata Motors and JLR are fighting legal battles over vehicle designs they claim Chinese rivals have copied. The disputes come as Chinese carmakers expand overseas, raising questions about brand protection and global competition.",
+          "source": "Livemint",
+          "published_at": "2026-12-28T12:59:24Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "In about turn, Singur landowners line up to sell land for JSW\u2019s \u20b945,000-cr EV hub",
+          "description": "Two decades after fierce protests drove Tata Motors out, former agitators are distributing consent forms as the Bengal government offers market rates for nearly 1,000 acres",
+          "source": "BusinessLine",
+          "published_at": "2026-12-27T14:55:03Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Ola, Tata Motors, Meesho, 4 others to join NSE F&O list from January 27",
+          "description": "Seven companies are set to join NSE\u2019s derivatives segment when their futures and options contracts launch on January 27, 2027. The list includes Meesho, Ola Electric Mobility, Tata Motors, Great Eastern Shipping Company, Himadri Speciality Chemical, Thermax a\u2026",
+          "source": "Economictimes.com",
+          "published_at": "2026-12-29T00:55:53Z",
+          "sentiment": "neutral"
+        }
+      ],
+      "redflag_alerts": []
+    },
+    {
+      "ticker": "MARUTI.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "positive",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "Maruti\u2019s strategic charge in SUVs",
+          "description": "Maruti Suzuki overtakes Mahindra in SUV sales, unveils seven new models leveraging vast retail footprint and versatile powertrains.",
+          "source": "BusinessLine",
+          "published_at": "2026-12-27T14:00:50Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "Auto companies riding high, set to cross new milestones in 2026",
+          "description": "<p>India\u2019s vehicle wholesales are forecast to climb 20% year on year to 5.4 million units in 2026, while exports may rise 6.6% to 920,000 despite higher fuel and vehicle prices. Maruti Suzuki is expected to lead, with Tata potentially ahead of Mahindra. Hyund\u2026",
+          "source": "The Times of India",
+          "published_at": "2026-12-26T00:00:00Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "Maruti Suzuki sees production impact of up to 35,000 units in FY27 due to a fire at its supplier's facility",
+          "description": "In a regulatory filing on December 22, Maruti Suzuki India said, \u201cBased on the current assessment, the impact on Company's production volume for FY 2026-27 is estimated to be a maximum of approximately 35,000 units.\u201d",
+          "source": "Livemint",
+          "published_at": "2026-12-25T07:21:12Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "Hyundai Aura, Maruti Ertiga Emerge Top CNG Cars Sold In November",
+          "description": "India dispatched 1,14,467 CNG passenger vehicles in November 2026, up 21.4% year-on-year, as demand expanded from sedans into MPVs and SUVs.\nThe post Hyundai Aura, Maruti Ertiga Emerge Top CNG Cars Sold In November appeared first on Trak.in - Indian Business \u2026",
+          "source": "Trak.in",
+          "published_at": "2026-12-27T05:11:09Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Yamuna Nagar man purchases car from seller, who refused to complete ownership transfer | Court orders refund of \u20b911,000",
+          "description": "A Yamuna Nagar consumer commission has directed a seller to pay  \u20b911,000 in compensation for harassment and mental agony after he repeatedly failed to cooperate with the ownership transfer of a pre-owned Maruti 800.",
+          "source": "Livemint",
+          "published_at": "2026-12-28T09:14:36Z",
+          "sentiment": "neutral"
+        }
+      ],
+      "redflag_alerts": [
+        {
+          "ticker": "MARUTI.NS",
+          "flag_type": null,
+          "headline": "Yamuna Nagar man purchases car from seller, who refused to complete ownership transfer | Court orders refund of \u20b911,000",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "embedding_only"
+        }
+      ]
+    },
+    {
+      "ticker": "HINDUNILVR.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "positive",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "HUL Reports 10% Higher Marketing Returns As AI Adoption Expands - BW People",
+          "description": "Hindustan Unilever (HUL) has reduced product innovation timelines by 50 per cent and achieved 10 per cent higher returns on marketing investments through artificial intelligence (AI), as the consumer goods company expands the technology across product develop\u2026",
+          "source": "Bwpeople.in",
+          "published_at": "2026-12-26T22:36:05Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "ITC, Exide Industries, HUL: Jatin Gedia sees upside in these 3 stocks",
+          "description": "Jatin Gedia recommends buying ITC, Exide Industries and Hindustan Unilever with defined targets and stop-losses.",
+          "source": "Business Standard",
+          "published_at": "2026-12-24T02:15:48Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "TCS, HUL, Asian Paints among India's biggest wealth destroyers of 2021-26",
+          "description": "Motilal Oswal's 31st Annual Wealth Creation Study (2021-26) found that companies destroyed Rs 9.2 trillion of shareholder wealth in five years.Some big, trusted names are on the list. Swipe to see who lost the most. Even blue chips lost money. India's top wea\u2026",
+          "source": "Economictimes.com",
+          "published_at": "2026-12-28T03:55:54Z",
+          "sentiment": "positive"
+        }
+      ],
+      "redflag_alerts": []
+    },
+    {
+      "ticker": "ITC.NS",
+      "thesis_status": null,
+      "thesis_reasoning": null,
+      "market_sentiment": "neutral",
+      "market_summary": "Summary unavailable - could not reach local Ollama server.",
+      "news_items": [
+        {
+          "title": "FREE gift, Harbor Freight, 12/28 - 31, ITC any purchase, non-ITC $34.99, choice of ammo box, 4 pk ratchet straps, tool bag",
+          "description": "From 12/28 - 12/31, Harbor Freight will offer a FREE gift with any purchase, in store for ITC members, no coupon required.\n\nNon-ITC members receive gift with $34.99 purchase and must present coupon.",
+          "source": "Slickdeals.net",
+          "published_at": "2026-12-27T22:37:49Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Twitter India to get unutilised ITC refunds for providing marketing support to Singapore entity, rules GSTAT",
+          "description": "The ruling is related to 24 appeals, 18 filed by Twitter India, challenging the rejection on merits of its refund claims of accumulated ITC for different tax periods from October 2018 to March 2023",
+          "source": "BusinessLine",
+          "published_at": "2026-12-30T04:32:37Z",
+          "sentiment": "positive"
+        },
+        {
+          "title": "Will businesses risk losing ITC over RCM lapses from Jan 2027? Experts explain potential e-invoicing compliance gaps",
+          "description": "The GST Network has introduced two new reporting categories,&nbsp;RCM on Domestic&nbsp;and RCM on Import of Services, for these transactions. The facility was made available in the sandbox environment from December 15 to 31, 2026, for testing and voluntary IR\u2026",
+          "source": "Livemint",
+          "published_at": "2026-12-29T19:13:35Z",
+          "sentiment": "neutral"
+        }
+      ],
+      "redflag_alerts": [
+        {
+          "ticker": "ITC.NS",
+          "flag_type": null,
+          "headline": "Twitter India to get unutilised ITC refunds for providing marketing support to Singapore entity, rules GSTAT",
+          "severity": "MEDIUM",
+          "reasoning": "Severity unavailable - could not reach local Ollama server.",
+          "signal_agreement": "embedding_only"
+        }
+      ]
+    }
+  ]
+}
