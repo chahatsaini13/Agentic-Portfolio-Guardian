@@ -1,0 +1,405 @@
+[orchestrator] portfolio_health_node: running full analysis ...
+[orchestrator] portfolio_health_node: done.
+[orchestrator] news_fetch_node: fetching news once per holding ...
+[orchestrator] news_fetch_node: done.
+[orchestrator] thesis_node: running investment thesis agent per holding ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7622.11it/s]
+  [running] TCS.NS ...
+[1/4] Fetching fundamentals for TCS.NS ...
+[2/4] Fetching news ...
+  fetched 39 article(s) before filtering
+[2.5/4] Filtering news by relevance ...
+  [debug] relevance scores for 39 article(s) (threshold=0.5):
+    [drop] 0.3202  How can TCS, Infosys and Wipro perform in 2027? Will AI redu
+    [drop] 0.3187  PQC shift could force enterprise tech budget reshuffle: TCS 
+    [drop] 0.2850  TCS CTO Harrick Vin calls it Indian IT industry's 'year-to-q
+    [drop] 0.2830  TCS, TPG step up data centre bet with fresh ₹850 crore inves
+    [drop] 0.2823  TCS named Asia’s most valuable IT services brand
+    [drop] 0.2506  TCS to build Maharashtra’s rental housing portal for MHADA
+    [drop] 0.2479  Software vendor Tecsys agrees to $897-million private equity
+    [drop] 0.2471  Infosys, TCS, other IT stocks fall up to 2% as H-1B minimum 
+    [drop] 0.2460  Nifty IT falls 2.7% as HCL Tech, Infosys lead sell-off
+    [drop] 0.2443  Why H-1B approvals surged for Infosys and TCS even as regist
+    [drop] 0.2146  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2139  Don't just AI talk, make it count: Indian IT's AI revenue ne
+    [drop] 0.2095  IT giants Infosys, TCS see over 90% fall in new H-1B registr
+    [drop] 0.2078  Day Trading Guide for December 15, 2026: Intraday supports, 
+    [drop] 0.2024  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.2019  Day Trading Guide for December 18: Intraday supports, resist
+    [drop] 0.2000  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.1933  Approved H-1B visa petitions and denial rates for new hiring
+    [drop] 0.1919  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.1916  H-1B registrations plunge up to 95% at TCS, Infosys amid US 
+    [drop] 0.1859  GIFT City emerges as Gujarat’s third GCC hub employing over 
+    [drop] 0.1807  TCS and Infosys Cut H-1B Registrations Over 90% After $100,0
+    [drop] 0.1670  Infosys, TCS new H-1B approvals jump in FY26, but registrati
+    [drop] 0.1623  Income tax 2026: From new tax law and HRA relief to TDS and 
+    [drop] 0.1567  Rs 9.2 lakh crore wealth destroyed in 5 years: The dark side
+    [drop] 0.1441  H-1B visa approvals: Amazon, Google, Infosys lead; Microsoft
+    [drop] 0.1413  TCS, HUL, Asian Paints among India's biggest wealth destroye
+    [drop] 0.1384  Nifty’s 2026 winners and losers: Who outperformed and who fe
+    [drop] 0.1381  HDFC Bank, TCS, among 10 most attractive stocks to bet on, M
+    [drop] 0.1331  Rs 1.17 lakh crore wipeout! TCS, Adani Green, among top 10 b
+    [drop] 0.1313  Stocks to watch today: BEL, NHPC, Eicher Motors and more in 
+    [drop] 0.1101  MFs offload ₹7,543 cr of HDFC, buy Mahanadi Coalfields, Reli
+    [drop] 0.1070  TCS leases 4 lakh sq ft office space at Pune's AP4 Tech Park
+    [drop] 0.0791  Preetham Upadhya retains top spot at Chennai round of The Hi
+    [drop] 0.0785  US Employers Need To Spend Rs 50 Lakh To Hire One H1B Employ
+    [drop] 0.0470  Does transferring NRO funds to an NRE account attract TCS?
+    [drop] 0.0286  TCS share in Tata Group's market cap hits 19-year low
+    [drop] -0.0009  TCS and Infosys among 5 stocks with highest dividend yield. 
+    [drop] -0.0824  Video: Bengaluru TCS techie assaulted with stone, iron rod a
+  kept 0 of the fetched articles above threshold 0.5
+[3/4] Building prompt and calling Ollama (llama3.1) ...
+[4/4] Parsing model response ...
+[orchestrator] thesis_node: done.
+[orchestrator] market_intelligence_node: running market intelligence agent per holding ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5352.66it/s]
+  [running] TCS.NS ...
+  [2/5] Using news for Tata Consultancy Services Limited ...
+  [3/5] Filtering for relevance to Tata Consultancy Services Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [drop] 0.2104  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2088  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.2083  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.1455  H-1B visa approvals: Amazon, Google, Infosys lead; Microsoft
+    [drop] 0.1398  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [4/5] Tagging sentiment on 0 article(s) ...
+  [5/5] Summarizing via Ollama (llama3.1) ...
+[orchestrator] market_intelligence_node: done.
+[orchestrator] early_warning_node: running early warning agent per holding ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4374.20it/s]
+  [running] TCS.NS ...
+  [2/4] Filtering news for relevance to Tata Consultancy Services Limited ...
+  [debug] relevance scores for 5 article(s) (threshold=0.3):
+    [drop] 0.2104  TCS and Infosys see sharpest drop in H-1B visa registrations
+    [drop] 0.2088  Day Trading Guide for December 30: Intraday supports, resist
+    [drop] 0.2083  TCS, Infosys H-1B registrations plunge over 90% despite rise
+    [drop] 0.1455  H-1B visa approvals: Amazon, Google, Infosys lead; Microsoft
+    [drop] 0.1398  Nifty’s 2026 winners and losers: Who outperformed and who fe
+  [3/4] Running red-flag detection on 0 article(s) ...
+        0 article(s) flagged.
+[orchestrator] early_warning_node: done.
+[orchestrator] merge_node: combining all agent outputs ...
+[orchestrator] merge_node: done.
+
+============================================================
+ORCHESTRATOR RESULT
+============================================================
+portfolio_health_result: present
+per_holding_results tickers: ['TCS.NS']
+errors: 0
+
+Final merged output:
+{
+  "portfolio_health": {
+    "sector_weights": {
+      "IT": 0.3,
+      "Banking": 0.35,
+      "Auto": 0.18,
+      "FMCG": 0.17
+    },
+    "asset_class_allocation": {
+      "Equity": 1.0
+    },
+    "industry_allocation": {
+      "Information Technology Services": 0.3,
+      "Banks - Regional": 0.35,
+      "Auto Manufacturers": 0.18,
+      "Household & Personal Products": 0.09,
+      "Tobacco": 0.08
+    },
+    "market_cap_allocation": {
+      "Large Cap": 1.0
+    },
+    "thematic_overlap": {},
+    "hhi_score": 0.2738,
+    "largest_holding": {
+      "ticker": "HDFCBANK.NS",
+      "weight": 0.2
+    },
+    "largest_sector": {
+      "sector": "Banking",
+      "weight": 0.35
+    },
+    "diversification_metrics": {
+      "effective_number_of_holdings": 7.13,
+      "effective_number_of_sectors": 3.65,
+      "holding_concentration_score": 0.1402,
+      "diversification_score": 89.16
+    },
+    "exposure_alerts": [
+      {
+        "type": "single_stock",
+        "ticker": "TCS.NS",
+        "weight": 0.18,
+        "limit": 0.15
+      },
+      {
+        "type": "single_stock",
+        "ticker": "HDFCBANK.NS",
+        "weight": 0.2,
+        "limit": 0.15
+      },
+      {
+        "type": "sector",
+        "sector": "Banking",
+        "weight": 0.35,
+        "limit": 0.3
+      }
+    ],
+    "liquidity_flags": [],
+    "position_size_flags": [
+      {
+        "ticker": "TCS.NS",
+        "weight": 0.18,
+        "issue": "position_too_large"
+      },
+      {
+        "ticker": "HDFCBANK.NS",
+        "weight": 0.2,
+        "issue": "position_too_large"
+      }
+    ],
+    "risk_metrics": {
+      "volatility_annualized": 0.1735,
+      "beta_vs_benchmark": 1.0055,
+      "standard_deviation_daily": 0.0109,
+      "max_drawdown": -0.2504,
+      "value_at_risk_95": -0.0169,
+      "conditional_var_95": -0.0213,
+      "downside_deviation": 0.1213,
+      "risk_contribution_by_holding": {
+        "HDFCBANK.NS": 0.2038,
+        "HINDUNILVR.NS": 0.0681,
+        "ICICIBANK.NS": 0.1198,
+        "INFY.NS": 0.1455,
+        "ITC.NS": 0.0505,
+        "MARUTI.NS": 0.0658,
+        "TCS.NS": 0.2291,
+        "TMPV.NS": 0.1174
+      }
+    },
+    "performance_metrics": {
+      "cumulative_return": -0.1315,
+      "cagr": -0.1344,
+      "annualized_return": -0.1294,
+      "sharpe_ratio": -1.1495,
+      "sortino_ratio": -1.6431,
+      "treynor_ratio": -0.1983,
+      "alpha_vs_benchmark": -0.1035,
+      "information_ratio": -1.189,
+      "benchmark_annualized_return": -0.0254,
+      "excess_return_vs_benchmark": -0.104
+    },
+    "correlation_matrix": {
+      "HDFCBANK.NS": {
+        "HDFCBANK.NS": 1.0,
+        "HINDUNILVR.NS": 0.3898,
+        "ICICIBANK.NS": 0.5457,
+        "INFY.NS": 0.2383,
+        "ITC.NS": 0.2943,
+        "MARUTI.NS": 0.4129,
+        "TCS.NS": 0.2113,
+        "TMPV.NS": 0.4103
+      },
+      "HINDUNILVR.NS": {
+        "HDFCBANK.NS": 0.3898,
+        "HINDUNILVR.NS": 1.0,
+        "ICICIBANK.NS": 0.3395,
+        "INFY.NS": 0.174,
+        "ITC.NS": 0.4278,
+        "MARUTI.NS": 0.3552,
+        "TCS.NS": 0.1673,
+        "TMPV.NS": 0.3433
+      },
+      "ICICIBANK.NS": {
+        "HDFCBANK.NS": 0.5457,
+        "HINDUNILVR.NS": 0.3395,
+        "ICICIBANK.NS": 1.0,
+        "INFY.NS": 0.0951,
+        "ITC.NS": 0.2385,
+        "MARUTI.NS": 0.401,
+        "TCS.NS": 0.1325,
+        "TMPV.NS": 0.3744
+      },
+      "INFY.NS": {
+        "HDFCBANK.NS": 0.2383,
+        "HINDUNILVR.NS": 0.174,
+        "ICICIBANK.NS": 0.0951,
+        "INFY.NS": 1.0,
+        "ITC.NS": 0.1198,
+        "MARUTI.NS": 0.0141,
+        "TCS.NS": 0.7801,
+        "TMPV.NS": 0.143
+      },
+      "ITC.NS": {
+        "HDFCBANK.NS": 0.2943,
+        "HINDUNILVR.NS": 0.4278,
+        "ICICIBANK.NS": 0.2385,
+        "INFY.NS": 0.1198,
+        "ITC.NS": 1.0,
+        "MARUTI.NS": 0.2598,
+        "TCS.NS": 0.1836,
+        "TMPV.NS": 0.2162
+      },
+      "MARUTI.NS": {
+        "HDFCBANK.NS": 0.4129,
+        "HINDUNILVR.NS": 0.3552,
+        "ICICIBANK.NS": 0.401,
+        "INFY.NS": 0.0141,
+        "ITC.NS": 0.2598,
+        "MARUTI.NS": 1.0,
+        "TCS.NS": 0.1211,
+        "TMPV.NS": 0.553
+      },
+      "TCS.NS": {
+        "HDFCBANK.NS": 0.2113,
+        "HINDUNILVR.NS": 0.1673,
+        "ICICIBANK.NS": 0.1325,
+        "INFY.NS": 0.7801,
+        "ITC.NS": 0.1836,
+        "MARUTI.NS": 0.1211,
+        "TCS.NS": 1.0,
+        "TMPV.NS": 0.1916
+      },
+      "TMPV.NS": {
+        "HDFCBANK.NS": 0.4103,
+        "HINDUNILVR.NS": 0.3433,
+        "ICICIBANK.NS": 0.3744,
+        "INFY.NS": 0.143,
+        "ITC.NS": 0.2162,
+        "MARUTI.NS": 0.553,
+        "TCS.NS": 0.1916,
+        "TMPV.NS": 1.0
+      }
+    },
+    "covariance_matrix": {
+      "HDFCBANK.NS": {
+        "HDFCBANK.NS": 0.059606,
+        "HINDUNILVR.NS": 0.022628,
+        "ICICIBANK.NS": 0.030454,
+        "INFY.NS": 0.019195,
+        "ITC.NS": 0.017278,
+        "MARUTI.NS": 0.026654,
+        "TCS.NS": 0.016535,
+        "TMPV.NS": 0.033362
+      },
+      "HINDUNILVR.NS": {
+        "HDFCBANK.NS": 0.022628,
+        "HINDUNILVR.NS": 0.056533,
+        "ICICIBANK.NS": 0.018453,
+        "INFY.NS": 0.013644,
+        "ITC.NS": 0.024456,
+        "MARUTI.NS": 0.022329,
+        "TCS.NS": 0.012748,
+        "TMPV.NS": 0.027179
+      },
+      "ICICIBANK.NS": {
+        "HDFCBANK.NS": 0.030454,
+        "HINDUNILVR.NS": 0.018453,
+        "ICICIBANK.NS": 0.052246,
+        "INFY.NS": 0.007167,
+        "ITC.NS": 0.013106,
+        "MARUTI.NS": 0.024237,
+        "TCS.NS": 0.009705,
+        "TMPV.NS": 0.028495
+      },
+      "INFY.NS": {
+        "HDFCBANK.NS": 0.019195,
+        "HINDUNILVR.NS": 0.013644,
+        "ICICIBANK.NS": 0.007167,
+        "INFY.NS": 0.108827,
+        "ITC.NS": 0.009501,
+        "MARUTI.NS": 0.001227,
+        "TCS.NS": 0.082472,
+        "TMPV.NS": 0.015714
+      },
+      "ITC.NS": {
+        "HDFCBANK.NS": 0.017278,
+        "HINDUNILVR.NS": 0.024456,
+        "ICICIBANK.NS": 0.013106,
+        "INFY.NS": 0.009501,
+        "ITC.NS": 0.057818,
+        "MARUTI.NS": 0.016516,
+        "TCS.NS": 0.014146,
+        "TMPV.NS": 0.01731
+      },
+      "MARUTI.NS": {
+        "HDFCBANK.NS": 0.026654,
+        "HINDUNILVR.NS": 0.022329,
+        "ICICIBANK.NS": 0.024237,
+        "INFY.NS": 0.001227,
+        "ITC.NS": 0.016516,
+        "MARUTI.NS": 0.069919,
+        "TCS.NS": 0.010259,
+        "TMPV.NS": 0.048695
+      },
+      "TCS.NS": {
+        "HDFCBANK.NS": 0.016535,
+        "HINDUNILVR.NS": 0.012748,
+        "ICICIBANK.NS": 0.009705,
+        "INFY.NS": 0.082472,
+        "ITC.NS": 0.014146,
+        "MARUTI.NS": 0.010259,
+        "TCS.NS": 0.102712,
+        "TMPV.NS": 0.020448
+      },
+      "TMPV.NS": {
+        "HDFCBANK.NS": 0.033362,
+        "HINDUNILVR.NS": 0.027179,
+        "ICICIBANK.NS": 0.028495,
+        "INFY.NS": 0.015714,
+        "ITC.NS": 0.01731,
+        "MARUTI.NS": 0.048695,
+        "TCS.NS": 0.020448,
+        "TMPV.NS": 0.110894
+      }
+    },
+    "min_variance_portfolio": {
+      "weights": {
+        "HDFCBANK.NS": 0.0551,
+        "HINDUNILVR.NS": 0.1452,
+        "ICICIBANK.NS": 0.2506,
+        "INFY.NS": 0.1338,
+        "ITC.NS": 0.2279,
+        "MARUTI.NS": 0.1454,
+        "TCS.NS": 0.042,
+        "TMPV.NS": 0.0
+      },
+      "expected_annual_return": -0.0887,
+      "expected_annual_volatility": 0.159,
+      "converged": true
+    },
+    "max_sharpe_portfolio": {
+      "weights": {
+        "HDFCBANK.NS": 0.0,
+        "HINDUNILVR.NS": 0.0,
+        "ICICIBANK.NS": 1.0,
+        "INFY.NS": 0.0,
+        "ITC.NS": 0.0,
+        "MARUTI.NS": 0.0,
+        "TCS.NS": 0.0,
+        "TMPV.NS": 0.0
+      },
+      "expected_annual_return": 0.2291,
+      "expected_annual_volatility": 0.2286,
+      "converged": true,
+      "expected_sharpe_ratio": 0.696
+    },
+    "rebalancing_recommendations": [],
+    "rebalancing_cost_estimate": null,
+    "portfolio_health_score": 79.3
+  },
+  "per_holding": [
+    {
+      "ticker": "TCS.NS",
+      "thesis_status": "HOLDS",
+      "thesis_reasoning": "TCS\u2019s revenue growth of 11.2% and healthy profit margin of 18.2% demonstrate ongoing demand for its digital transformation services, supporting the idea that such deals will continue to grow steadily. The company\u2019s valuation (PE 17.6) remains reasonable within the tech sector, and the lack of recent negative news suggests no immediate threat to this trend.",
+      "market_sentiment": "neutral",
+      "market_summary": "There have been no new headlines or updates for Tata Consultancy Services in the past few days, so nothing significant has changed in the public view of the company. Investors can continue to rely on the existing information and performance data that was previously available.",
+      "news_items": [],
+      "redflag_alerts": []
+    }
+  ]
+}
