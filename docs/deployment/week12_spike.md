@@ -32,4 +32,20 @@ Proposed for deployment: Currents, after checking its own terms page. Not implem
 The spike uses NewsAPI, on a development machine only.
 
 ## Result of the end-to-end run
-Not run yet.
+One holding (TCS.NS) ran end to end in GitHub Codespaces with `LLM_PROVIDER=api`,
+Groq `openai/gpt-oss-20b` and NewsAPI. Result: 0 errors, thesis verdict HOLDS.
+Full log: `docs/validation/week12_cloud_run.txt`. The "calling Ollama (llama3.1)" lines
+in it are hard-coded labels; the LLM calls went to Groq.
+
+An earlier attempt failed with 401 Unauthorized because of a wrong API key.
+
+### What the run does not show
+- No news reached any agent. The Thesis Agent fetched 39 articles and kept 0 at
+  threshold 0.5 (highest score 0.3202). Market Intelligence and Early Warning kept
+  0 of 5 at threshold 0.3.
+- Both texts wrongly imply there was no relevant news. The thesis reasoning cites a
+  "lack of recent negative news" and the market summary says there were no new
+  headlines, although H-1B registration headlines had been fetched and filtered out.
+  HOLDS therefore rests on fundamentals only.
+- The relevance thresholds have not been validated on real headlines (issue 5).
+- It does not measure verdict quality, run time, or more than one holding.
