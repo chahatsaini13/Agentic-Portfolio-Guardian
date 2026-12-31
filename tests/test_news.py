@@ -27,6 +27,20 @@ def test_rejects_other_companies(ticker, company, text):
     assert not nf.mentions_company(text, ticker, company)
 
 
+@pytest.mark.parametrize("text,expected", [
+    ("Tata Motors launches a new Nexon variant", True),
+    ("Tata Motors Passenger Vehicles posts quarterly loss", True),
+    ("TMPV shares slip", True),
+    ("Tata Motors bags order for electric buses", False),
+    ("Tata Motors raises truck prices", False),
+    ("Tata Motors shares hit a record high", False),
+])
+def test_bare_tata_motors_needs_passenger_context(text, expected):
+    # yfinance may return either legal name for TMPV.NS
+    for company in ("Tata Motors Passenger Vehicles Limited", "Tata Motors Limited"):
+        assert nf.mentions_company(text, "TMPV.NS", company) is expected
+
+
 def test_early_warning_drops_irrelevant_news(monkeypatch):
     monkeypatch.setattr("src.agents.news_filter.score_relevance",
                         lambda a, text: 0.9 if "fraud" in text else 0.1)

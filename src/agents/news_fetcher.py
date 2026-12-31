@@ -39,6 +39,23 @@ NOT_FOLLOWED_BY = {
     "SBIN.NS": ["Life", "Card", "Cards", "Mutual", "General", "Funds", "Securities"],
 }
 
+# Since the October 2025 demerger "Tata Motors" is the legal name of the commercial
+# vehicle company, but the press still uses it for car news. For TMPV.NS the bare
+# name therefore needs a passenger-vehicle word in the same text.
+_BARE_NAME = {"TMPV.NS": "tata motors"}
+_PASSENGER = re.compile(
+    r"\b(passenger|cars?|SUVs?|JLR|Jaguar|Land Rover|Nexon|Harrier|Safari|Sierra|"
+    r"Curvv|Altroz|Tiago|Tigor)\b", re.IGNORECASE)
+_ELECTRIC = re.compile(r"\b(EVs?|electric)\b", re.IGNORECASE)
+_COMMERCIAL = re.compile(r"\b(commercial|trucks?|bus|buses|TMCV|Iveco)\b", re.IGNORECASE)
+
+
+def _about_passenger_vehicles(text: str) -> bool:
+    if _PASSENGER.search(text):
+        return True
+    return bool(_ELECTRIC.search(text)) and not _COMMERCIAL.search(text)
+
+
 _SUFFIX = re.compile(r"[\s,]+(limited|ltd|inc|plc)\.?$", re.IGNORECASE)
 
 
@@ -56,6 +73,8 @@ def mentions_company(text: str, ticker: str, company: str) -> bool:
     blocked = NOT_FOLLOWED_BY.get(ticker)
     tail = rf"(?![\s-]+(?i:{'|'.join(blocked)})\b)" if blocked else ""
     for name in company_aliases(ticker, company):
+        if name.lower() == _BARE_NAME.get(ticker) and not _about_passenger_vehicles(text):
+            continue
         flags = 0 if name.isupper() and len(name) <= 4 else re.IGNORECASE
         if re.search(rf"(?<!\w){re.escape(name)}(?!\w){tail}", text, flags):
             return True
