@@ -7,6 +7,7 @@ LLM_PROVIDER=api              -> any OpenAI-compatible API, set with
 """
 
 import os
+import threading
 import time
 
 import requests
@@ -16,15 +17,29 @@ load_dotenv()
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
+_slots = {}
+_slots_lock = threading.Lock()
+
+
+def _slot(provider: str):
+    """Limit LLM calls in flight, because parallel agents would otherwise hit
+    free-tier rate limits or queue in Ollama until they time out."""
+    default = 1 if provider == "ollama" else 2
+    limit = max(1, int(os.environ.get("LLM_MAX_CONCURRENCY") or default))
+    with _slots_lock:
+        return _slots.setdefault((provider, limit), threading.BoundedSemaphore(limit))
+
 
 def call_llm(prompt: str, json_mode: bool = False,
              temperature=None, num_predict=None) -> str:
     provider = os.environ.get("LLM_PROVIDER", "ollama").lower()
 
     if provider == "ollama":
-        return _call_ollama(prompt, json_mode, temperature, num_predict)
+        with _slot(provider):
+            return _call_ollama(prompt, json_mode, temperature, num_predict)
     if provider == "api":
-        return _call_api(prompt, json_mode, temperature, num_predict)
+        with _slot(provider):
+            return _call_api(prompt, json_mode, temperature, num_predict)
     raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (use 'ollama' or 'api')")
 
 
