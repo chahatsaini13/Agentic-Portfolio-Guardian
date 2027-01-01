@@ -16,13 +16,15 @@ graph TD
     B[Portfolio Health Agent] --> O
     C[Market Intelligence Agent] --> O
     D[Early Warning Agent] --> O
-    O --> U[Streamlit Dashboard]
+    O --> V[Verification Agent]
+    V --> U[Streamlit Dashboard]
 ```
 
-Four specialized agents coordinated by a central Orchestrator, built with
-LangGraph (`src/orchestrator.py`) so state and control flow between
-agents stays explicit and traceable. The graph runs sequentially —
-Portfolio Health → Thesis → Market Intelligence → Early Warning → Merge
+Four specialized agents and a verification step, coordinated by a central
+Orchestrator built with LangGraph (`src/orchestrator.py`) so state and control
+flow between agents stays explicit and traceable. Portfolio Health runs
+alongside a shared news fetch; Thesis, Market Intelligence and Early Warning
+then run in parallel; Verification runs after all of them, and Merge is last
 — and each node catches its own failures (Ollama unreachable, missing
 thesis, no news) and records them in a shared `errors` list rather than
 crashing the run, so partial results still make it to the dashboard. See
@@ -35,6 +37,7 @@ merged output is rendered.
 | Portfolio Health Agent | Evaluates diversification and risk exposure across the full portfolio | Completed |
 | Market Intelligence Agent | Reads live news/market updates and summarizes what's relevant to each holding | Completed |
 | Early Warning Agent | Flags red flags: management changes, litigation, credit downgrades | Completed |
+| Verification Agent | Flags and counts claims in the agents' writing that their inputs do not support | Completed |
 | Orchestrator Agent | Combines all four agents' outputs into one coherent, user-facing insight via LangGraph | Completed |
 
 ## Tech stack
@@ -116,15 +119,13 @@ not treated as resolved.
 - Contrastive relevance model trained on a small dataset (8 investment
   theses) - strong held-out evaluation results, but not yet validated at scale
 - Not intended as investment advice; outputs are informational only
-- `LLM_PROVIDER=api` is not implemented yet (raises `NotImplementedError`);
-  only the local Ollama provider works
+- Verification only flags and counts. It raised false alarms and missed
+  unsupported claims in trial runs, and its accuracy has not been measured
 - The full pipeline has been run end to end only with Ollama and
   `llama3.2`; other models and providers are untested
 - The small local model sometimes returns malformed JSON; the parsers fall
   back to regex recovery or raw text (observed in a full run)
-- News coverage from NewsAPI is sparse for some tickers, and the thesis and
-  market-intelligence agents query separately, so they can return different
-  articles for the same stock (observed in a full run)
+- News coverage from NewsAPI is sparse for some tickers
 - Login is demo-grade: passwords are stored as salted hashes, but there is no
   email verification, password reset or rate limiting, and the app is meant to
   run locally, not to be exposed to the internet
@@ -186,11 +187,13 @@ requirements.txt
    ```
    - `NEWSAPI_KEY`: your NewsAPI key
    - `OLLAMA_MODEL`: set to `llama3.2` (the model this project was run with)
-   - `LLM_PROVIDER`: optional, defaults to `ollama`. `LLM_PROVIDER=api` is
-     not implemented yet and raises `NotImplementedError`.
+   - `LLM_PROVIDER`: optional, defaults to `ollama`. `api` uses a hosted
+     model; see `.env.example` for the other settings it needs.
+   - `LLM_MAX_CONCURRENCY`: optional, LLM calls in flight at once (default 1
+     for Ollama, 2 for `api`).
    - `GUARDIAN_MAX_WORKERS`: optional, how many holdings each agent step
-     processes at the same time (default 4). Use 1 for a strictly
-     sequential run. `python scripts/profile_run.py` shows where the time goes.
+     processes at the same time (default 4). Use 1 to process
+     holdings one at a time (the agents still run in parallel). `python scripts/profile_run.py` shows where the time goes.
 
    Never commit `.env`.
 
