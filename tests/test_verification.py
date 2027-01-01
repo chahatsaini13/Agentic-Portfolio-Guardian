@@ -62,3 +62,8 @@ def test_a_repeated_sentence_is_counted_once(monkeypatch):
     results = _results()
     results["thesis_agent"]["reasoning"] = "Demand for digital services keeps rising."
     assert va.verify_holding("TCS.NS", results)["unsupported_count"] == 1
+
+
+def test_cut_off_decimals_are_accepted_but_wrong_ones_are_not():
+    assert va.unsupported_numbers("PE is 17.56.", '{"pe_ratio": 17.56624}') == []
+    assert va.unsupported_numbers("PE is 17.55.", '{"pe_ratio": 17.56624}') == ["17.55"]

@@ -42,7 +42,10 @@ def unsupported_numbers(claim_text: str, input_text: str) -> list:
     for written, value, scale, decimals in _numbers(claim_text):
         # half of the last digit shown, so "11%" matches 11.2 but not 12.4
         tolerance = 0.5 * 10 ** -decimals * scale
-        if not any(abs(k - value * scale) <= tolerance + 1e-9 for k in known):
+        # decimals may also be cut off instead of rounded: 17.566 written as 17.56
+        cut = 10 ** -decimals * scale if decimals else 0
+        if not any(abs(k - value * scale) <= tolerance + 1e-9
+                   or 0 <= k - value * scale < cut for k in known):
             missing.append(written)
     return missing
 
