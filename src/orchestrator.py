@@ -4,19 +4,21 @@ Orchestrator Agent - Portfolio Guardian
 
 import argparse
 import json
+import operator
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from typing import TypedDict, Optional
+from typing import Annotated, TypedDict, Optional
 
 import requests
-from langgraph.graph import StateGraph, END
+from langgraph.graph import StateGraph, START, END
 
 from src.agents.portfolio_health_agent import load_portfolio, run_full_analysis
 from src.agents.investment_thesis_agent import run as run_thesis_agent
 from src.agents.market_intelligence_agent import run_for_holding as run_market_intelligence
 from src.agents.early_warning_agent import run_for_holding as run_early_warning
 from src.agents.news_fetcher import get_holding_news
+from src.agents.verification_agent import verify_holding
 
 # Article titles contain characters such as the rupee sign; a redirected stdout on Windows
 # defaults to cp1252 and would raise UnicodeEncodeError from print().
@@ -60,13 +62,24 @@ def _gather(jobs, fn):
     return out
 
 
+def _merge_results(old: dict, new: dict) -> dict:
+    """Combine the per-holding results written by agents that run at the same time."""
+    merged = {ticker: dict(results) for ticker, results in old.items()}
+    for ticker, results in new.items():
+        merged.setdefault(ticker, {}).update(results)
+    return merged
+
+
+# Nodes return only what they changed. The annotated keys are written by several
+# parallel nodes, so LangGraph needs to be told how to combine them.
 class PortfolioGuardianState(TypedDict):
     holdings: list
     theses: dict
     company_news: dict
     portfolio_health_result: Optional[dict]
-    per_holding_results: dict
-    errors: list
+    per_holding_results: Annotated[dict, _merge_results]
+    errors: Annotated[list, operator.add]
+    verification: dict
     final_output: Optional[dict]
 
 
@@ -86,30 +99,41 @@ def make_portfolio_health_node(filepath: str, fetch_prices: bool = True, fetch_m
             result = run_full_analysis(filepath, fetch_prices=fetch_prices, fetch_market=fetch_market)
         except Exception as e:
             print(f"[orchestrator] portfolio_health_node failed: {e}")
-            state["errors"].append({"node": "portfolio_health_node", "ticker": None, "error": str(e)})
-            state["portfolio_health_result"] = None
-            return state
+            return {"portfolio_health_result": None,
+                    "errors": [{"node": "portfolio_health_node", "ticker": None, "error": str(e)}]}
 
-        state["portfolio_health_result"] = result
         print("[orchestrator] portfolio_health_node: done.")
-        return state
+        return {"portfolio_health_result": result}
     return node
 
 
-def news_fetch_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+def _load_models():
+    """Load the three local models before the agents start, so parallel agents
+    never try to load the same model at once."""
+    from src.agents.relevance_scorer import score_relevance
+    from src.agents.sentiment_tagger import tag_sentiment
+    from src.agents.redflag_detector import redflag_score
+    _warm_up(lambda: score_relevance("warm up", "warm up"))
+    _warm_up(lambda: tag_sentiment("warm up"))
+    _warm_up(lambda: redflag_score("warm up"))
+
+
+def news_fetch_node(state: PortfolioGuardianState) -> dict:
     print("[orchestrator] news_fetch_node: fetching news once per holding ...")
     done = _gather([(h["ticker"],) for h in state["holdings"]], get_holding_news)
+    company_news, errors = {}, []
     for h in state["holdings"]:
         ticker = h["ticker"]
         bundle, exc = done[ticker]
         if exc is not None:
             print(f"  [error] {ticker}: news fetch failed - {exc}")
-            state["errors"].append({"node": "news_fetch_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+            errors.append({"node": "news_fetch_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
             # an empty bundle stops the three agents from each retrying
             bundle = {"company": ticker.split(".")[0], "articles": []}
-        state["company_news"][ticker] = bundle
+        company_news[ticker] = bundle
+    _load_models()
     print("[orchestrator] news_fetch_node: done.")
-    return state
+    return {"company_news": company_news, "errors": errors}
 
 
 def _news_args(state, ticker):
@@ -122,10 +146,9 @@ def _thesis_job(ticker, thesis, news=None):
     return run_thesis_agent(ticker, thesis, **({"news": news} if news else {}))
 
 
-def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+def thesis_node(state: PortfolioGuardianState) -> dict:
+    results, errors = {}, []
     print("[orchestrator] thesis_node: running investment thesis agent per holding ...")
-    from src.agents.relevance_scorer import score_relevance
-    _warm_up(lambda: score_relevance("warm up", "warm up"))
 
     jobs = []
     for h in state["holdings"]:
@@ -138,24 +161,24 @@ def thesis_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
         ticker = h["ticker"]
         if ticker not in done:
             print(f"  [skip] {ticker}: no thesis found in theses.json")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": "no thesis on file"})
+            errors.append({"node": "thesis_node", "ticker": ticker, "error": "no thesis on file"})
             continue
 
         result, exc = done[ticker]
         if exc is None:
-            state["per_holding_results"].setdefault(ticker, {})["thesis_agent"] = result
+            results[ticker] = {"thesis_agent": result}
         elif isinstance(exc, requests.exceptions.ConnectionError):
             print(f"  [error] {ticker}: could not reach Ollama - {exc}")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+            errors.append({"node": "thesis_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
         elif isinstance(exc, ValueError):
             print(f"  [error] {ticker}: {exc}")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"ValueError: {exc}"})
+            errors.append({"node": "thesis_node", "ticker": ticker, "error": f"ValueError: {exc}"})
         else:
             print(f"  [error] {ticker}: {type(exc).__name__}: {exc}")
-            state["errors"].append({"node": "thesis_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+            errors.append({"node": "thesis_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] thesis_node: done.")
-    return state
+    return {"per_holding_results": results, "errors": errors}
 
 
 def _market_job(ticker, news=None):
@@ -163,26 +186,25 @@ def _market_job(ticker, news=None):
     return run_market_intelligence(ticker, news)
 
 
-def market_intelligence_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+def market_intelligence_node(state: PortfolioGuardianState) -> dict:
+    results, errors = {}, []
     print("[orchestrator] market_intelligence_node: running market intelligence agent per holding ...")
-    from src.agents.sentiment_tagger import tag_sentiment
-    _warm_up(lambda: tag_sentiment("warm up"))
 
     done = _gather([(h["ticker"], *_news_args(state, h["ticker"])) for h in state["holdings"]], _market_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
         result, exc = done[ticker]
         if exc is None:
-            state["per_holding_results"].setdefault(ticker, {})["market_intelligence"] = result
+            results[ticker] = {"market_intelligence": result}
         elif isinstance(exc, requests.exceptions.ConnectionError):
             print(f"  [error] {ticker}: could not reach a required service - {exc}")
-            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+            errors.append({"node": "market_intelligence_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
         else:
             print(f"  [error] {ticker}: {exc}")
-            state["errors"].append({"node": "market_intelligence_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+            errors.append({"node": "market_intelligence_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] market_intelligence_node: done.")
-    return state
+    return {"per_holding_results": results, "errors": errors}
 
 
 def _early_warning_job(ticker, news=None):
@@ -190,31 +212,43 @@ def _early_warning_job(ticker, news=None):
     return run_early_warning(ticker, news)
 
 
-def early_warning_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+def early_warning_node(state: PortfolioGuardianState) -> dict:
+    results, errors = {}, []
     print("[orchestrator] early_warning_node: running early warning agent per holding ...")
-    from src.agents.redflag_detector import redflag_score
-    _warm_up(lambda: redflag_score("warm up"))
-    from src.agents.relevance_scorer import score_relevance
-    _warm_up(lambda: score_relevance("warm up", "warm up"))
 
     done = _gather([(h["ticker"], *_news_args(state, h["ticker"])) for h in state["holdings"]], _early_warning_job)
     for h in state["holdings"]:
         ticker = h["ticker"]
         alerts, exc = done[ticker]
         if exc is None:
-            state["per_holding_results"].setdefault(ticker, {})["early_warning"] = alerts
+            results[ticker] = {"early_warning": alerts}
         elif isinstance(exc, requests.exceptions.ConnectionError):
             print(f"  [error] {ticker}: could not reach a required service - {exc}")
-            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
+            errors.append({"node": "early_warning_node", "ticker": ticker, "error": f"ConnectionError: {exc}"})
         else:
             print(f"  [error] {ticker}: {exc}")
-            state["errors"].append({"node": "early_warning_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+            errors.append({"node": "early_warning_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
 
     print("[orchestrator] early_warning_node: done.")
-    return state
+    return {"per_holding_results": results, "errors": errors}
 
 
-def merge_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
+def verification_node(state: PortfolioGuardianState) -> dict:
+    print("[orchestrator] verification_node: checking agent outputs ...")
+    jobs = [(h["ticker"], state["per_holding_results"].get(h["ticker"], {})) for h in state["holdings"]]
+    done = _gather(jobs, verify_holding)
+    verification, errors = {}, []
+    for ticker, (result, exc) in done.items():
+        if exc is None:
+            verification[ticker] = result
+        else:
+            print(f"  [error] {ticker}: verification failed - {exc}")
+            errors.append({"node": "verification_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+    print("[orchestrator] verification_node: done.")
+    return {"verification": verification, "errors": errors}
+
+
+def merge_node(state: PortfolioGuardianState) -> dict:
     print("[orchestrator] merge_node: combining all agent outputs ...")
     per_holding = []
     for h in state["holdings"]:
@@ -233,15 +267,17 @@ def merge_node(state: PortfolioGuardianState) -> PortfolioGuardianState:
             "market_summary": market_result.get("summary"),
             "news_items": market_result.get("news_items") or [],
             "redflag_alerts": early_warning_alerts,
+            "verification": state.get("verification", {}).get(ticker),
         })
 
-    state["final_output"] = {
+    final_output = {
         "portfolio_health": state["portfolio_health_result"],
         "per_holding": per_holding,
+        "unsupported_claims": sum((h["verification"] or {}).get("unsupported_count", 0) for h in per_holding),
     }
 
     print("[orchestrator] merge_node: done.")
-    return state
+    return {"final_output": final_output}
 
 def build_graph(filepath: str, fetch_prices: bool = True, fetch_market: bool = True):
     graph = StateGraph(PortfolioGuardianState)
@@ -250,14 +286,18 @@ def build_graph(filepath: str, fetch_prices: bool = True, fetch_market: bool = T
     graph.add_node("thesis_node", thesis_node)
     graph.add_node("market_intelligence_node", market_intelligence_node)
     graph.add_node("early_warning_node", early_warning_node)
+    graph.add_node("verification_node", verification_node)
     graph.add_node("merge_node", merge_node)
 
-    graph.set_entry_point("portfolio_health_node")
-    graph.add_edge("portfolio_health_node", "news_fetch_node")
-    graph.add_edge("news_fetch_node", "thesis_node")
-    graph.add_edge("thesis_node", "market_intelligence_node")
-    graph.add_edge("market_intelligence_node", "early_warning_node")
-    graph.add_edge("early_warning_node", "merge_node")
+    # Portfolio health needs no news, so it starts together with the news fetch.
+    # The three news agents then run at the same time. Verification waits for all four.
+    graph.add_edge(START, "portfolio_health_node")
+    graph.add_edge(START, "news_fetch_node")
+    agents = ["thesis_node", "market_intelligence_node", "early_warning_node"]
+    for agent in agents:
+        graph.add_edge("news_fetch_node", agent)
+    graph.add_edge(["portfolio_health_node", *agents], "verification_node")
+    graph.add_edge("verification_node", "merge_node")
     graph.add_edge("merge_node", END)
 
     return graph.compile()
@@ -276,6 +316,7 @@ def run(filepath: str, limit: int = None, fetch_prices: bool = True, fetch_marke
         "company_news": {},
         "portfolio_health_result": None,
         "per_holding_results": {},
+        "verification": {},
         "errors": [],
         "final_output": None,
     }

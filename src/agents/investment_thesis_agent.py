@@ -183,6 +183,9 @@ def run(ticker: str, thesis: str, threshold: float = DEFAULT_RELEVANCE_THRESHOLD
     print(f"[4/4] Parsing model response ...")
     result = parse_model_output(raw_output)
     log_result(ticker, thesis, threshold, fetched_count, kept_count, result)
+    # what the model saw, for the verification agent
+    result["evidence"] = {"thesis": thesis, "fundamentals": fundamentals, "news": news,
+                          "articles_fetched": fetched_count, "articles_kept": kept_count}
     return result
 
 

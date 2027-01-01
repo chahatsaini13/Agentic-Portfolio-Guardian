@@ -122,7 +122,7 @@
 | Relevance set: 400+ real pairs, more theses; precision/recall/F1 at threshold | Navneet | Issues 5, 6 closed | ⬜ |
 | Red-flag set: 300+ real headlines, dev/test split, threshold tuned on dev only | Navneet | Issues 7, 8 closed | ⬜ |
 | Entity-level triplets from SEntFiN; baselines: current sentence model, generic MiniLM, FinBERT | Navneet | Baseline table on SEntFiN dev | ⬜ |
-| Self-verification: code checks every cited number against input, then one LLM critic pass | Chahat | Unsupported claims flagged and counted | ⬜ |
+| Self-verification: code checks every cited number against input, then one LLM critic pass | Chahat | Unsupported claims flagged and counted | ✅ (seen in a real run; flag accuracy not measured) |
 | Compute thresholds in code; return INSUFFICIENT_EVIDENCE when data is thin | Chahat | Issue 9 closed | ⬜ |
 | `LLM_PROVIDER=api`, caching, skip LLM when no relevant news, Dockerfile | Chahat | Local and cloud both work | ⬜ |
 | Fix cross-listing bleed-through | Chahat | Issue 4 closed | ⬜ |
