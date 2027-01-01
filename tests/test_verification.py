@@ -45,3 +45,20 @@ def test_bad_critic_reply_is_never_reported_as_passed(monkeypatch, reply):
 
 def test_nothing_to_check():
     assert va.verify_holding("TCS.NS", {})["status"] == "not_checked"
+
+
+def test_fragments_are_thrown_away_and_not_reported_as_passed(monkeypatch):
+    items = [{"section": "thesis", "claim": "The company", "why": "x"}] * 2
+    monkeypatch.setattr(va, "call_llm", lambda *a, **k: json.dumps({"unsupported": items}))
+    results = _results()
+    results["thesis_agent"]["reasoning"] = "The company grew revenue 11.2%."
+    out = va.verify_holding("TCS.NS", results)
+    assert (out["status"], out["unsupported_count"], out["critic"]) == ("incomplete", 0, "unreliable")
+
+
+def test_a_repeated_sentence_is_counted_once(monkeypatch):
+    item = {"section": "thesis", "claim": "Demand for digital services keeps rising.", "why": "x"}
+    monkeypatch.setattr(va, "call_llm", lambda *a, **k: json.dumps({"unsupported": [item, item]}))
+    results = _results()
+    results["thesis_agent"]["reasoning"] = "Demand for digital services keeps rising."
+    assert va.verify_holding("TCS.NS", results)["unsupported_count"] == 1
