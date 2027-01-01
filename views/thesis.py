@@ -30,6 +30,16 @@ def page_thesis():
             st.markdown(f"**Market sentiment:** {h.get('market_sentiment') or 'N/A'}")
             st.markdown(f"**Market summary:** {h.get('market_summary') or '_No summary available._'}")
             st.markdown("---")
+            check = h.get("verification") or {}
+            status_text = {
+                "passed": "no unsupported claims found",
+                "flagged": f"{check.get('unsupported_count')} unsupported claim(s) flagged",
+                "incomplete": "incomplete, only numbers were checked",
+            }.get(check.get("status"), "not checked")
+            st.markdown(f"**Verification:** {status_text}")
+            for item in check.get("unsupported") or []:
+                st.text(f"[{item.get('section')}] {item.get('claim')} - {item.get('reason')}")
+            st.markdown("---")
             alerts = h.get("redflag_alerts") or []
             if alerts:
                 for a in alerts:
