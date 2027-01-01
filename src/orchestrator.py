@@ -18,6 +18,7 @@ from src.agents.investment_thesis_agent import run as run_thesis_agent
 from src.agents.market_intelligence_agent import run_for_holding as run_market_intelligence
 from src.agents.early_warning_agent import run_for_holding as run_early_warning
 from src.agents.news_fetcher import get_holding_news
+from src.agents.verification_agent import verify_holding
 
 # Article titles contain characters such as the rupee sign; a redirected stdout on Windows
 # defaults to cp1252 and would raise UnicodeEncodeError from print().
@@ -78,6 +79,7 @@ class PortfolioGuardianState(TypedDict):
     portfolio_health_result: Optional[dict]
     per_holding_results: Annotated[dict, _merge_results]
     errors: Annotated[list, operator.add]
+    verification: dict
     final_output: Optional[dict]
 
 
@@ -231,6 +233,21 @@ def early_warning_node(state: PortfolioGuardianState) -> dict:
     return {"per_holding_results": results, "errors": errors}
 
 
+def verification_node(state: PortfolioGuardianState) -> dict:
+    print("[orchestrator] verification_node: checking agent outputs ...")
+    jobs = [(h["ticker"], state["per_holding_results"].get(h["ticker"], {})) for h in state["holdings"]]
+    done = _gather(jobs, verify_holding)
+    verification, errors = {}, []
+    for ticker, (result, exc) in done.items():
+        if exc is None:
+            verification[ticker] = result
+        else:
+            print(f"  [error] {ticker}: verification failed - {exc}")
+            errors.append({"node": "verification_node", "ticker": ticker, "error": f"{type(exc).__name__}: {exc}"})
+    print("[orchestrator] verification_node: done.")
+    return {"verification": verification, "errors": errors}
+
+
 def merge_node(state: PortfolioGuardianState) -> dict:
     print("[orchestrator] merge_node: combining all agent outputs ...")
     per_holding = []
@@ -250,11 +267,13 @@ def merge_node(state: PortfolioGuardianState) -> dict:
             "market_summary": market_result.get("summary"),
             "news_items": market_result.get("news_items") or [],
             "redflag_alerts": early_warning_alerts,
+            "verification": state.get("verification", {}).get(ticker),
         })
 
     final_output = {
         "portfolio_health": state["portfolio_health_result"],
         "per_holding": per_holding,
+        "unsupported_claims": sum((h["verification"] or {}).get("unsupported_count", 0) for h in per_holding),
     }
 
     print("[orchestrator] merge_node: done.")
@@ -267,16 +286,18 @@ def build_graph(filepath: str, fetch_prices: bool = True, fetch_market: bool = T
     graph.add_node("thesis_node", thesis_node)
     graph.add_node("market_intelligence_node", market_intelligence_node)
     graph.add_node("early_warning_node", early_warning_node)
+    graph.add_node("verification_node", verification_node)
     graph.add_node("merge_node", merge_node)
 
     # Portfolio health needs no news, so it starts together with the news fetch.
-    # The three news agents then run at the same time. Merge waits for all four.
+    # The three news agents then run at the same time. Verification waits for all four.
     graph.add_edge(START, "portfolio_health_node")
     graph.add_edge(START, "news_fetch_node")
     agents = ["thesis_node", "market_intelligence_node", "early_warning_node"]
     for agent in agents:
         graph.add_edge("news_fetch_node", agent)
-    graph.add_edge(["portfolio_health_node", *agents], "merge_node")
+    graph.add_edge(["portfolio_health_node", *agents], "verification_node")
+    graph.add_edge("verification_node", "merge_node")
     graph.add_edge("merge_node", END)
 
     return graph.compile()
@@ -295,6 +316,7 @@ def run(filepath: str, limit: int = None, fetch_prices: bool = True, fetch_marke
         "company_news": {},
         "portfolio_health_result": None,
         "per_holding_results": {},
+        "verification": {},
         "errors": [],
         "final_output": None,
     }

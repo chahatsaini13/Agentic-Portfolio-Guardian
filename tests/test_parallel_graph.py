@@ -19,6 +19,7 @@ def test_news_agents_run_at_the_same_time(monkeypatch):
     monkeypatch.setattr(orchestrator, "run_thesis_agent", agent({"thesis_status": "HOLDS"}))
     monkeypatch.setattr(orchestrator, "run_market_intelligence", agent({"summary": "s"}))
     monkeypatch.setattr(orchestrator, "run_early_warning", agent([]))
+    monkeypatch.setattr(orchestrator, "verify_holding", lambda t, r: {"status": "passed", "unsupported_count": 0})
 
     out = orchestrator.build_graph("unused.csv").invoke({
         "holdings": [{"ticker": "TCS.NS"}], "theses": {"TCS.NS": "t"}, "company_news": {},

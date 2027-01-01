@@ -192,6 +192,8 @@ def run_for_holding(ticker: str, news: dict = None) -> list:
             "severity": severity["severity"],
             "reasoning": severity["reasoning"],
             "signal_agreement": article.get("signal_agreement"),
+            # what the model saw, for the verification agent
+            "evidence": {k: article.get(k) for k in ("title", "description", "published_at")},
         })
 
     return alerts
