@@ -105,9 +105,9 @@
 |---|---|---|---|
 | Fix issues 1–3; one shared news fetch per holding for all three news agents | Chahat | Tests added and passing | ✅ |
 | Deployment spike: pick host, hosted LLM and news provider | Chahat | One holding analysed end to end in the cloud | ✅ One holding run in Codespaces; production host still open |
-| Daily news logger (title, description, ticker, date), started by 1 Jan | Navneet | Runs daily; terms of the source checked | ⬜ |
-| Get SEntFiN 1.0 and FiQA 2018, check licences, fix splits and FiQA score-to-label mapping | Navneet | Written in the protocol; no headline shared across splits | ⬜ |
-| Evaluation protocol: metrics, baselines, dev seeds, one unseen test seed | Navneet | Committed before any new experiment | ⬜ |
+| Daily news logger (title, description, ticker, date), started by 1 Jan | Navneet | Runs daily; terms of the source checked | 🔄 Script and tests done; not yet run daily |
+| Get SEntFiN 1.0 and FiQA 2018, check licences, fix splits and FiQA score-to-label mapping | Navneet | Written in the protocol; no headline shared across splits | 🔄 SEntFiN split, mapping written; FiQA not downloaded |
+| Evaluation protocol: metrics, baselines, dev seeds, one unseen test seed | Navneet | Committed before any new experiment | ✅ |
 | Issues 16–18; finish seed-7 run (label it exploratory) | Navneet (17 test: Chahat) | Closed in OPEN_ITEMS | 🔄 Seed-7 half run |
 | Confirm venue and scope with Dr. Bhatia | Both | Written decision | ⬜ |
 
