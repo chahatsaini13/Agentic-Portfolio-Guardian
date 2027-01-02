@@ -134,6 +134,27 @@ def parse_model_output(raw: str) -> dict:
     }
 
 
+def _is_missing(value) -> bool:
+    return value is None or value != value  # the second test catches NaN
+
+
+def insufficient_evidence(ticker: str, fundamentals: dict, fetched_count: int, kept_count: int):
+    """Issue 9. The verdict when there is too little to judge: no article passed the
+    filter AND revenue growth or profit margin is missing. Otherwise None."""
+    missing = [label for key, label in (("revenue_growth_pct", "revenue growth"),
+                                        ("profit_margins_pct", "profit margin"))
+               if _is_missing(fundamentals.get(key))]
+    if kept_count or not missing:
+        return None
+    return {
+        "ticker": ticker,
+        "thesis_status": "INSUFFICIENT_EVIDENCE",
+        "reasoning": (f"This thesis could not be checked. Missing data: {' and '.join(missing)}. "
+                      f"News articles fetched: {fetched_count}, passed the relevance filter: 0."),
+        "key_changes": [],
+    }
+
+
 def log_result(ticker, thesis, threshold, fetched_count, kept_count, result, log_path="results/week3_log.json"):
     """Append this run's result to a JSON log file, for batch testing tonight."""
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
@@ -175,6 +196,12 @@ def run(ticker: str, thesis: str, threshold: float = DEFAULT_RELEVANCE_THRESHOLD
     news = news[:MAX_PROMPT_ARTICLES]
     kept_count = len(news)
     print(f"  kept {kept_count} of the fetched articles above threshold {threshold}")
+
+    early = insufficient_evidence(ticker, fundamentals, fetched_count, kept_count)
+    if early:
+        print("[3/4] Too little data to judge the thesis - not calling the LLM")
+        log_result(ticker, thesis, threshold, fetched_count, kept_count, early)
+        return early  # written by code, so no "evidence" for the verification agent
 
     print(f"[3/4] Building prompt and calling Ollama ({OLLAMA_MODEL}) ...")
     prompt = build_prompt(ticker, thesis, fundamentals, news)
