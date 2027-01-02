@@ -84,8 +84,10 @@ def page_dashboard():
 
     n_broken = status_counts.get("BROKEN", 0)
     n_weak = status_counts.get("WEAKENING", 0)
+    n_unchecked = status_counts.get("INSUFFICIENT_EVIDENCE", 0)
     synthesis = (
         f"{n_broken} thesis broken and {n_weak} weakening out of {len(per_holding)} holdings. "
+        + (f"{n_unchecked} could not be checked (too little data). " if n_unchecked else "")
         + (f"{len(flagged)} holding(s) carry an active red-flag alert. " if flagged else "No red-flag alerts on any holding. ")
         + (f"Largest exposure concern: {exposure_alerts[0].get('type')} on "
            f"{exposure_alerts[0].get('ticker') or exposure_alerts[0].get('sector')}."
@@ -174,6 +176,7 @@ def page_dashboard():
             f'{badge(f"{n_broken} Broken", "broken")} &nbsp; '
             f'{badge(f"{n_weak} Weakening", "weakening")} &nbsp; '
             f'{badge(f"{n_holds} Holds", "holds")}'
+            + (f' &nbsp; {badge(f"{n_unchecked} Not checked", "neutral")}' if n_unchecked else "")
         )
         badges_row = (
             f'<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap;">'

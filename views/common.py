@@ -56,7 +56,7 @@ C = {
     "glass_border": "rgba(180,150,100,0.15)",
 }
 
-STATUS_COLOR = {"HOLDS": C["green"], "WEAKENING": C["gold"], "BROKEN": C["red_mid"], None: C["text_muted"]}
+STATUS_COLOR = {"HOLDS": C["green"], "WEAKENING": C["gold"], "BROKEN": C["red_mid"], "INSUFFICIENT_EVIDENCE": C["text_muted"], None: C["text_muted"]}
 SENTIMENT_COLOR = {"positive": C["green"], "neutral": C["text_muted"], "negative": C["red_mid"]}
 
 
