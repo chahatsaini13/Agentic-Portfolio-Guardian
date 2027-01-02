@@ -12,3 +12,9 @@ results/guardian.db
 
 .streamlit/secrets.toml
 tcs_redflags.txt
+
+# local data that must not be committed
+data/news_log/
+data/external/
+data/splits/
+news_log.txt
