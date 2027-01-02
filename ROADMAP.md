@@ -95,7 +95,7 @@
 | Task | Owner | Status |
 |---|---|---|
 | Login, sessions, History page, parallel holdings, faster startup | Chahat | ✅ |
-| 100-case backtest; seed-7 follow-up (50 of 100 run) | Navneet | 🔄 50 of 100 run |
+| 100-case backtest; seed-7 follow-up (50 of 100 run) | Navneet | ✅ 100 of 100 run (exploratory) |
 | Database storage and hosted demo on Render + Neon (analysis still local) | Both | ✅ |
 
 ## Week 12: fix the base, freeze the evaluation rules

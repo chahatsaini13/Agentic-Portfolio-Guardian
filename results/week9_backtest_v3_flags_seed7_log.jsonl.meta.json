@@ -5,5 +5,14 @@
     "split_artifact": 16
   },
   "selected": 100,
-  "seed": 7
+  "seed": 7,
+  "label": "exploratory",
+  "temperature": 0.0,
+  "num_predict": 400,
+  "resumed": [
+    {
+      "from_case": 51,
+      "model": "llama3.2"
+    }
+  ]
 }
